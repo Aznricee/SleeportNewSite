@@ -4,11 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#829cbc">
     <title>Готель Sleeport Дніпро — комфортні номери на Театральній</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="images/icon.png">
-    <link rel="preload" href="fonts/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <script src="layout.js" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/icon.png">
+    <link rel="preload" href="/fonts/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/layout.js" defer></script>
+    <script src="/home.js" defer></script>
     <link rel="canonical" href="https://sleeport.dp.ua/">
     <link rel="alternate" hreflang="uk" href="https://sleeport.dp.ua/">
     <link rel="alternate" hreflang="en" href="https://sleeport.dp.ua/en/">
@@ -17,6 +19,9 @@
     <meta name="description"
         content="Готель Sleeport у Дніпрі — затишні номери зі скандинавським дизайном, цілодобова рецепція, швидкісний Wi-Fi та зручне розташування в діловій частині міста.">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sleeport Hotel">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="Sleeport Hotel — Затишний готель у Дніпрі">
     <meta property="og:description"
         content="Комфортні номери, тиха атмосфера та увага до деталей у діловому центрі Дніпра.">
@@ -107,7 +112,7 @@
         <!-- Карусель фотографій -->
         <section class="home-hero">
             <div class="hero-slide active">
-                <img src="images/Tour/8.webp" alt="Головний вхід до готелю" fetchpriority="high">
+                <img src="/images/Tour/8.webp" alt="Головний вхід до готелю" fetchpriority="high">
                 <div class="hero-overlay"></div>
                 <div class="hero-content">
                     <h1>Там, де завжди на вас чекають</h1>
@@ -116,7 +121,7 @@
             </div>
 
             <div class="hero-slide">
-                <img src="images/Tour/19.webp" alt="Рецепція готелю" fetchpriority="high">
+                <img src="/images/Tour/19.webp" alt="Рецепція готелю" loading="lazy">
                 <div class="hero-overlay"></div>
                 <div class="hero-content">
                     <h1>Місце, де вас зустрінуть з посмішкою</h1>
@@ -128,7 +133,7 @@
             </div>
 
             <div class="hero-slide">
-                <img src="images/Double plus/8.webp" alt="Інтер'єр готельного номера" fetchpriority="high">
+                <img src="/images/Double plus/8.webp" alt="Інтер'єр готельного номера" loading="lazy">
                 <div class="hero-overlay"></div>
                 <div class="hero-content">
                     <h2>Відпочинок у власному ритмі</h2>
@@ -176,37 +181,37 @@
             <div class="home-cards">
 
                 <a href="/rooms" class="home-card">
-                    <img src="images/Double small/1.webp" alt="Готельний номер" loading="lazy">
+                    <img src="/images/Double small/1.webp" alt="Готельний номер" loading="lazy">
                     <span class="card-number">01</span>
                     <div class="card-info">
-                        <h3 class="block-title" style="color: #ffffff;">Номери</h3>
+                        <h3 class="block-title">Номери</h3>
                         <span>Переглянути номери ↗</span>
                     </div>
                 </a>
 
                 <a href="/about" class="home-card">
-                    <img src="images/Tour/14.webp" alt="Інтер'єр готелю" loading="lazy">
+                    <img src="/images/Tour/14.webp" alt="Інтер'єр готелю" loading="lazy">
                     <span class="card-number">02</span>
                     <div class="card-info">
-                        <h3 class="block-title" style="color: #ffffff;">Про нас</h3>
+                        <h3 class="block-title">Про нас</h3>
                         <span>Познайомитися з готелем ↗</span>
                     </div>
                 </a>
 
                 <a href="/breakfast" class="home-card">
-                    <img src="images/Breakfast/Omelette.webp" alt="Сніданок" loading="lazy">
+                    <img src="/images/Breakfast/Omelette.webp" alt="Сніданок" loading="lazy">
                     <span class="card-number">03</span>
                     <div class="card-info">
-                        <h3 class="block-title" style="color: #ffffff;">Сніданки</h3>
+                        <h3 class="block-title">Сніданки</h3>
                         <span>Дізнатися більше ↗</span>
                     </div>
                 </a>
 
                 <a href="/gallery" class="home-card">
-                    <img src="images/Tour/6.webp" alt="Готель" loading="lazy">
+                    <img src="/images/Tour/6.webp" alt="Готель" loading="lazy">
                     <span class="card-number">04</span>
                     <div class="card-info">
-                        <h3 class="block-title" style="color: #ffffff;">Галерея</h3>
+                        <h3 class="block-title">Галерея</h3>
                         <span>Переглянути фото ↗</span>
                     </div>
                 </a>
@@ -216,16 +221,16 @@
                         alt="Простір для роботи" loading="lazy">
                     <span class="card-number">05</span>
                     <div class="card-info">
-                        <h3 class="block-title" style="color: #ffffff;">Для бізнесу</h3>
+                        <h3 class="block-title">Для бізнесу</h3>
                         <span>Корпоративні пропозиції ↗</span>
                     </div>
                 </a>
 
                 <a href="/contacts" class="home-card">
-                    <img src="images/Tour/1.webp" alt="Сучасний інтер'єр" loading="lazy">
+                    <img src="/images/Tour/1.webp" alt="Сучасний інтер'єр" loading="lazy">
                     <span class="card-number">06</span>
                     <div class="card-info">
-                        <h3 class="block-title" style="color: #ffffff;">Контакти</h3>
+                        <h3 class="block-title">Контакти</h3>
                         <span>Зв'язатися з нами ↗</span>
                     </div>
                 </a>
@@ -248,56 +253,6 @@
     </main>
 
     <site-footer></site-footer>
-
-    <script>
-        const slides = document.querySelectorAll(".hero-slide");
-        const dots = document.querySelectorAll(".hero-dot");
-        const prevButton = document.querySelector(".hero-prev");
-        const nextButton = document.querySelector(".hero-next");
-
-        let currentSlide = 0;
-        let carouselTimer;
-
-        function showSlide(index) {
-            currentSlide = (index + slides.length) % slides.length;
-
-            slides.forEach((slide, i) => {
-                slide.classList.toggle("active", i === currentSlide);
-            });
-
-            dots.forEach((dot, i) => {
-                dot.classList.toggle("active", i === currentSlide);
-            });
-        }
-
-        function restartCarousel() {
-            clearInterval(carouselTimer);
-
-            carouselTimer = setInterval(() => {
-                showSlide(currentSlide + 1);
-            }, 6000);
-        }
-
-        prevButton.addEventListener("click", () => {
-            showSlide(currentSlide - 1);
-            restartCarousel();
-        });
-
-        nextButton.addEventListener("click", () => {
-            showSlide(currentSlide + 1);
-            restartCarousel();
-        });
-
-        dots.forEach((dot, i) => {
-            dot.addEventListener("click", () => {
-                showSlide(i);
-                restartCarousel();
-            });
-        });
-
-        showSlide(0);
-        restartCarousel();
-    </script>
 </body>
 
 </html>

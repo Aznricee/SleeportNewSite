@@ -1,54 +1,154 @@
-function copyPhone(phone) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(phone);
-    } else {
-        window.prompt("Скопіюйте номер телефону:", phone);
+const SITE_CONTACTS = {
+    email: 'sleeporthotelsleeport.dnk@gmail.com',
+    phones: [
+        { display: '+380 96 375 95 30', tel: '+380963759530' },
+        { display: '+380 66 252 77 27', tel: '+380662527727' }
+    ],
+    telegram: 'https://t.me/HotelSleeport',
+    viber: 'viber://chat?number=%2B380963759530',
+    mapEmbed: 'https://www.google.com/maps?q=%D0%BC.+%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE,+%D0%B2%D1%83%D0%BB.+%D0%A2%D0%B5%D0%B0%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0,+5&output=embed'
+};
+
+const SITE_LANG = document.documentElement.lang === 'en' ? 'en' : 'uk';
+
+const SITE_TEXT = {
+    uk: {
+        home: '/',
+        prefix: '',
+        copyPrompt: 'Скопіюйте номер телефону:',
+        copied: 'Скопійовано ✓',
+        copyTitle: 'Натисніть, щоб скопіювати номер',
+        openMenu: 'Відкрити меню',
+        nav: [
+            ['/about', 'Про нас'],
+            ['/rooms', 'Номери'],
+            ['/gallery', 'Галерея'],
+            ['/breakfast', 'Сніданки'],
+            ['/coop', 'Для корпоративних клієнтів'],
+            ['/contacts', 'Контакти'],
+            ['/rules', 'Правила готелю']
+        ],
+        bookShort: 'Забронювати',
+        bookLong: 'Забронювати номер',
+        footerTagline: 'Комфортний відпочинок<br>та затишок у кожній деталі.',
+        footerNav: 'Навігація',
+        footerContacts: 'Контакти',
+        footerAddressTitle: 'Наша адреса',
+        address: 'м. Дніпро, вул. Театральна, буд. 5',
+        mapTitle: 'Розташування Sleeport Hotel на Google Maps',
+        rights: 'Усі права захищено.',
+        rules: 'Правила проживання та бронювання',
+        privacy: 'Політика конфіденційності'
+    },
+    en: {
+        home: '/en/',
+        prefix: '/en',
+        copyPrompt: 'Copy phone number:',
+        copied: 'Copied ✓',
+        copyTitle: 'Click to copy the number',
+        openMenu: 'Open menu',
+        nav: [
+            ['/en/about', 'About Us'],
+            ['/en/rooms', 'Rooms'],
+            ['/en/gallery', 'Gallery'],
+            ['/en/breakfast', 'Breakfast'],
+            ['/en/coop', 'Corporate Clients'],
+            ['/en/contacts', 'Contacts'],
+            ['/en/rules', 'Hotel Rules']
+        ],
+        bookShort: 'Book Now',
+        bookLong: 'Book a Room',
+        footerTagline: 'Comfortable stay<br>and coziness in every detail.',
+        footerNav: 'Navigation',
+        footerContacts: 'Contacts',
+        footerAddressTitle: 'Our Address',
+        address: 'Dnipro, 5 Teatralna Str.',
+        mapTitle: 'Sleeport Hotel Location on Google Maps',
+        rights: 'All rights reserved.',
+        rules: 'Accommodation & Booking Rules',
+        privacy: 'Privacy Policy'
     }
+}[SITE_LANG];
+
+function getNormalizedPath() {
+    let path = window.location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+    if (path.length > 1 && path.endsWith('/')) {
+        path = path.slice(0, -1);
+    }
+    return path || '/';
+}
+
+function getAlternateLanguageUrl() {
+    const path = getNormalizedPath();
+    const query = window.location.search || '';
+
+    if (SITE_LANG === 'en') {
+        return `/${path.replace(/^\/en\/?/, '')}${query}`;
+    }
+
+    const slug = path === '/' ? '' : path.replace(/^\//, '');
+    return `${slug ? `/en/${slug}` : '/en/'}${query}`;
+}
+
+async function copyPhone(button) {
+    const phone = button.dataset.phone;
+
+    try {
+        await navigator.clipboard.writeText(phone);
+    } catch (error) {
+        try {
+            window.prompt(SITE_TEXT.copyPrompt, phone);
+        } catch (promptError) {
+            window.location.href = `tel:${phone.replace(/\s+/g, '')}`;
+        }
+        return;
+    }
+
+    clearTimeout(button._copyTimer);
+    button.textContent = SITE_TEXT.copied;
+    button.classList.add('copied');
+    button._copyTimer = setTimeout(() => {
+        button.textContent = phone;
+        button.classList.remove('copied');
+    }, 1500);
 }
 
 class SiteHeader extends HTMLElement {
     connectedCallback() {
+        const [mainPhone, secondPhone] = SITE_CONTACTS.phones;
+        const navLinks = SITE_TEXT.nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('');
+
         this.innerHTML = `
         <header class="header">
             <div class="top-bar">
                 <div class="top-bar-container">
                     <div class="phone-numbers">
-                        <a href="mailto:sleeporthotelsleeport.dnk@gmail.com">sleeporthotelsleeport.dnk@gmail.com</a>
-                        <button class="phone-copy" onclick="copyPhone('+380 96 375 95 30')">
-                            +380 96 375 95 30
-                        </button>
-                        <button class="phone-copy secondary-phone" onclick="copyPhone('+380 66 252 77 27')">
-                            +380 66 252 77 27
-                        </button>
+                        <a href="mailto:${SITE_CONTACTS.email}">${SITE_CONTACTS.email}</a>
+                        <button class="phone-copy" type="button" data-phone="${mainPhone.display}" title="${SITE_TEXT.copyTitle}" aria-live="polite">${mainPhone.display}</button>
+                        <button class="phone-copy secondary-phone" type="button" data-phone="${secondPhone.display}" title="${SITE_TEXT.copyTitle}" aria-live="polite">${secondPhone.display}</button>
                     </div>
                     <div class="language-switch">
-                        <a href="/" class="active">UA</a>
+                        <a href="/" class="${SITE_LANG === 'uk' ? 'active' : ''}" data-lang="uk" hreflang="uk">UA</a>
                         <span>|</span>
-                        <a href="/en/" id="en-lang-link">EN</a>
+                        <a href="/en/" class="${SITE_LANG === 'en' ? 'active' : ''}" data-lang="en" hreflang="en">EN</a>
                     </div>
                 </div>
             </div>
 
             <div class="main-header">
                 <div class="header-container">
-                    <a href="/" class="logo">
+                    <a href="${SITE_TEXT.home}" class="logo">
                         <img src="/images/logo.webp" alt="Sleeport" height="40">
                     </a>
 
                     <nav class="navigation" id="main-navigation">
-                        <a href="/about">Про нас</a>
-                        <a href="/rooms">Номери</a>
-                        <a href="/gallery">Галерея</a>
-                        <a href="/breakfast">Сніданки</a>
-                        <a href="/coop">Для корпоративних клієнтів</a>
-                        <a href="/contacts">Контакти</a>
-                        <a href="/rules">Правила готелю</a>
-                        <a href="/booking" class="mobile-booking-link">Забронювати номер</a>
+                        ${navLinks}
+                        <a href="${SITE_TEXT.prefix}/booking" class="mobile-booking-link">${SITE_TEXT.bookLong}</a>
                     </nav>
 
                     <div class="header-actions">
-                        <a href="/booking" class="booking-button desktop-booking-button">Забронювати</a>
-                        <button class="burger-menu-btn" id="burger-btn" type="button" aria-label="Відкрити меню" aria-expanded="false">
+                        <a href="${SITE_TEXT.prefix}/booking" class="booking-button desktop-booking-button">${SITE_TEXT.bookShort}</a>
+                        <button class="burger-menu-btn" id="burger-btn" type="button" aria-label="${SITE_TEXT.openMenu}" aria-expanded="false" aria-controls="main-navigation">
                             <span class="burger-line"></span>
                             <span class="burger-line"></span>
                             <span class="burger-line"></span>
@@ -59,134 +159,99 @@ class SiteHeader extends HTMLElement {
         </header>
         `;
 
+        this.querySelectorAll('.phone-copy').forEach(button => {
+            button.addEventListener('click', () => copyPhone(button));
+        });
+
         this.initMobileMenu();
         this.highlightActiveLink();
-        this.setupLanguageSwitcher();
+        this.querySelector(`.language-switch a[data-lang="${SITE_LANG === 'en' ? 'uk' : 'en'}"]`)
+            .setAttribute('href', getAlternateLanguageUrl());
     }
 
     initMobileMenu() {
-        const burgerBtn = this.querySelector("#burger-btn");
-        const navigation = this.querySelector("#main-navigation");
-
-        if (!burgerBtn || !navigation) return;
+        const burgerBtn = this.querySelector('#burger-btn');
+        const navigation = this.querySelector('#main-navigation');
 
         const toggleMenu = (open) => {
-            const shouldOpen = open !== undefined ? open : !navigation.classList.contains("open");
-            navigation.classList.toggle("open", shouldOpen);
-            burgerBtn.classList.toggle("active", shouldOpen);
-            burgerBtn.setAttribute("aria-expanded", String(shouldOpen));
-            document.body.classList.toggle("menu-locked", shouldOpen);
+            const shouldOpen = open !== undefined ? open : !navigation.classList.contains('open');
+            navigation.classList.toggle('open', shouldOpen);
+            burgerBtn.classList.toggle('active', shouldOpen);
+            burgerBtn.setAttribute('aria-expanded', String(shouldOpen));
+            document.body.classList.toggle('menu-locked', shouldOpen);
         };
 
-        burgerBtn.addEventListener("click", () => toggleMenu());
-
-        navigation.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => toggleMenu(false));
+        burgerBtn.addEventListener('click', () => toggleMenu());
+        navigation.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => toggleMenu(false));
         });
-
-        window.addEventListener("resize", () => {
-            if (window.innerWidth > 992 && navigation.classList.contains("open")) {
-                toggleMenu(false);
-            }
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navigation.classList.contains('open')) toggleMenu(false);
         });
-    }
-
-    getNormalizedPath() {
-        let path = window.location.pathname
-            .replace(/\.html$/, "")
-            .replace(/\/index$/, "/");
-        if (path.length > 1 && path.endsWith("/")) {
-            path = path.slice(0, -1);
-        }
-        return path || "/";
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992 && navigation.classList.contains('open')) toggleMenu(false);
+        });
     }
 
     highlightActiveLink() {
-        const currentPath = this.getNormalizedPath();
-        const links = this.querySelectorAll(".navigation a");
-        links.forEach(link => {
-            if (link.getAttribute("href") === currentPath) {
-                link.classList.add("active");
-                link.style.fontWeight = "600";
+        const currentPath = getNormalizedPath();
+        this.querySelectorAll('.navigation a').forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
             }
         });
-    }
-
-    setupLanguageSwitcher() {
-        const currentPath = this.getNormalizedPath();
-        const enLink = this.querySelector("#en-lang-link");
-        if (!enLink) return;
-
-        const slug = currentPath === "/" ? "" : currentPath.replace(/^\//, "");
-
-        const queryString = window.location.search || "";
-        const targetUrl = slug ? `/en/${slug}` : "/en/";
-        enLink.setAttribute("href", `${targetUrl}${queryString}`);
     }
 }
 
 class SiteFooter extends HTMLElement {
     connectedCallback() {
+        const navLinks = SITE_TEXT.nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('');
+        const phoneLinks = SITE_CONTACTS.phones.map(phone => `<a href="tel:${phone.tel}">${phone.display}</a>`).join('');
+
         this.innerHTML = `
         <footer class="footer">
             <div class="footer-container">
                 <div class="footer-column footer-about">
-                    <a href="/" class="footer-logo">Sleeport</a>
-                    <p>Комфортний відпочинок<br>та затишок у кожній деталі.</p>
+                    <a href="${SITE_TEXT.home}" class="footer-logo">Sleeport</a>
+                    <p>${SITE_TEXT.footerTagline}</p>
                 </div>
 
                 <div class="footer-column">
-                    <h3>Навігація</h3>
-                    <a href="/about">Про нас</a>
-                    <a href="/rooms">Номери</a>
-                    <a href="/gallery">Галерея</a>
-                    <a href="/breakfast">Сніданки</a>
-                    <a href="/coop">Для корпоративних клієнтів</a>
-                    <a href="/contacts">Контакти</a>
-                    <a href="/rules">Правила готелю</a>
+                    <h3>${SITE_TEXT.footerNav}</h3>
+                    ${navLinks}
                 </div>
 
                 <div class="footer-column">
-                    <h3>Контакти</h3>
-                    <a href="tel:+380963759530">+380 96 375 95 30</a>
-                    <a href="tel:+380662527727">+380 66 252 77 27</a>
-                    <a href="mailto:sleeporthotelsleeport.dnk@gmail.com">sleeporthotelsleeport.dnk@gmail.com</a>
-                    <a href="/booking">Забронювати номер</a>
-                    
-                    <div class="footer-messengers" style="display: flex; gap: 12px; margin-top: 6px;">
-                        <a href="https://t.me/HotelSleeport" target="_blank" rel="noopener noreferrer" style="color: #64b5f6; font-weight: 500;">
-                            Telegram ↗
-                        </a>
-                        <span style="color: rgba(255,255,255,0.3);">|</span>
-                        <a href="viber://chat?number=%2B380963759530" target="_blank" rel="noopener noreferrer" style="color: #b39ddb; font-weight: 500;">
-                            Viber ↗
-                        </a>
+                    <h3>${SITE_TEXT.footerContacts}</h3>
+                    ${phoneLinks}
+                    <a href="mailto:${SITE_CONTACTS.email}">${SITE_CONTACTS.email}</a>
+                    <a href="${SITE_TEXT.prefix}/booking">${SITE_TEXT.bookLong}</a>
+                    <div class="footer-messengers">
+                        <a href="${SITE_CONTACTS.telegram}" class="messenger-telegram" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+                        <span>|</span>
+                        <a href="${SITE_CONTACTS.viber}" class="messenger-viber" target="_blank" rel="noopener noreferrer">Viber ↗</a>
                     </div>
                 </div>
 
                 <div class="footer-column">
-                    <h3>Наша адреса</h3>
-                    <p>м. Дніпро вул. Театральна, буд. 5</p>
+                    <h3>${SITE_TEXT.footerAddressTitle}</h3>
+                    <p>${SITE_TEXT.address}</p>
                     <div class="footer-map-wrapper">
-                        <iframe
-                            src="https://www.google.com/maps?q=м.+Дніпро,+вул.+Театральна,+5&output=embed"
-                            allowfullscreen=""
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="Розташування Sleeport Hotel на Google Maps">
-                        </iframe>
+                        <iframe src="${SITE_CONTACTS.mapEmbed}" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${SITE_TEXT.mapTitle}"></iframe>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>© 2026 Sleeport. Усі права захищено.</p>
-                <a href="/privacy">Політика конфіденційності</a>
+                <p>© ${new Date().getFullYear()} Sleeport. ${SITE_TEXT.rights}</p>
+                <a href="${SITE_TEXT.prefix}/rules">${SITE_TEXT.rules}</a>
+                <a href="${SITE_TEXT.prefix}/privacy">${SITE_TEXT.privacy}</a>
             </div>
         </footer>
         `;
     }
 }
 
-customElements.define("site-header", SiteHeader);
-customElements.define("site-footer", SiteFooter);
+customElements.define('site-header', SiteHeader);
+customElements.define('site-footer', SiteFooter);

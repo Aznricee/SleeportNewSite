@@ -3,7 +3,7 @@
 ========================================================================== */
 @font-face {
   font-family: "Montserrat";
-  src: url("./fonts/Montserrat-VariableFont_wght.woff2") format("truetype");
+  src: url("./fonts/Montserrat-VariableFont_wght.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("./fonts/Montserrat-Italic-VariableFont_wght.woff2") format("truetype");
+  src: url("./fonts/Montserrat-Italic-VariableFont_wght.woff2") format("woff2");
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;
@@ -3159,4 +3159,169 @@ main.rooms-page {
         height: 32px;
         font-size: 14px;
     }
+}
+
+/* ===== Оптимізація: класи замість inline-стилів ===== */
+
+[hidden] {
+    display: none !important;
+}
+
+.phone-copy {
+    transition: color 0.2s ease;
+}
+
+.phone-copy.copied {
+    color: #2e7d4f;
+    text-decoration: none;
+}
+
+.home-card .block-title,
+.about-cta .section-title {
+    color: #ffffff;
+}
+
+.about-cta .page-eyebrow {
+    color: var(--color-accent-gold-light);
+}
+
+.about-cta .content-text {
+    margin-bottom: 28px;
+    color: #e0e6ef;
+}
+
+.room-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer-messengers {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.footer-messengers a {
+    font-weight: 500;
+}
+
+.footer-messengers .messenger-telegram {
+    color: #64b5f6;
+}
+
+.footer-messengers .messenger-viber {
+    color: #b39ddb;
+}
+
+.footer-messengers span {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.contact-note {
+    font-size: 13px;
+    color: var(--color-text-subtle);
+}
+
+.notice-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.notice-link:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+.price-summary {
+    display: none;
+    margin-top: 4px;
+    padding: 18px 20px;
+    background: var(--color-bg-muted);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+.price-summary.visible {
+    display: block;
+}
+
+.price-summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.price-summary-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+}
+
+.price-summary-total {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+}
+
+.price-summary-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-body-alt);
+}
+
+.booking-capacity-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #b45309;
+}
+
+.honeypot-field {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Картка галереї тепер <button> — скидаємо стандартні стилі кнопки */
+.gallery-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    text-align: left;
+}
+
+.gallery-card:focus-visible,
+.filter-btn:focus-visible,
+.phone-copy:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.not-found-page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 160px 24px 80px;
+    text-align: center;
+}
+
+.not-found-code {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-bg-header-main);
 }

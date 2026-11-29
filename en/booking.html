@@ -4,11 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#829cbc">
     <title>Book a Room at Sleeport Hotel Dnipro — Online Reservation</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/images/icon.png">
-    <link rel="preload" href="../fonts/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css">
-    <script src="layout.js" defer></script>
+    <link rel="preload" href="/fonts/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/layout.js" defer></script>
+    <script src="/booking.js" defer></script>
     <link rel="canonical" href="https://sleeport.dp.ua/en/booking">
     <link rel="alternate" hreflang="uk" href="https://sleeport.dp.ua/booking">
     <link rel="alternate" hreflang="en" href="https://sleeport.dp.ua/en/booking">
@@ -30,31 +32,31 @@
             </header>
 
             <div class="booking-container-card">
-                <div id="form-status-box" class="form-status"></div>
+                <div id="form-status-box" class="form-status" role="status" aria-live="polite"></div>
 
                 <form id="booking-form">
                     <div class="booking-grid">
                         <div>
-                            <label class="field-label" for="guest-last-name">Last Name *</label>
-                            <input class="field-input" type="text" id="guest-last-name" required
-                                placeholder="Shevchenko">
-                        </div>
-
-                        <div>
                             <label class="field-label" for="guest-first-name">First Name *</label>
-                            <input class="field-input" type="text" id="guest-first-name" required
+                            <input class="field-input" type="text" id="guest-first-name" name="firstName" autocomplete="given-name" minlength="2" maxlength="80" required
                                 placeholder="Alexander">
                         </div>
 
                         <div>
+                            <label class="field-label" for="guest-last-name">Last Name *</label>
+                            <input class="field-input" type="text" id="guest-last-name" name="lastName" autocomplete="family-name" minlength="2" maxlength="80" required
+                                placeholder="Shevchenko">
+                        </div>
+
+                        <div>
                             <label class="field-label" for="guest-phone">Phone Number *</label>
-                            <input class="field-input" type="tel" id="guest-phone" required
+                            <input class="field-input" type="tel" id="guest-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" required
                                 placeholder="+380 96 000 00 00">
                         </div>
 
                         <div>
                             <label class="field-label" for="guests-count">Number of Guests *</label>
-                            <select class="field-select" id="guests-count" required>
+                            <select class="field-select" id="guests-count" name="guests" required>
                                 <option value="1">1 guest</option>
                                 <option value="2" selected>2 guests</option>
                                 <option value="3">3 guests</option>
@@ -64,17 +66,17 @@
 
                         <div>
                             <label class="field-label" for="checkin-date">Check-in Date *</label>
-                            <input class="field-input" type="date" id="checkin-date" required>
+                            <input class="field-input" type="date" id="checkin-date" name="checkin" required>
                         </div>
 
                         <div>
                             <label class="field-label" for="checkout-date">Check-out Date *</label>
-                            <input class="field-input" type="date" id="checkout-date" required>
+                            <input class="field-input" type="date" id="checkout-date" name="checkout" required>
                         </div>
 
                         <div class="field-full">
                             <label class="field-label" for="room-select">Room Category *</label>
-                            <select class="field-select" id="room-select" required>
+                            <select class="field-select" id="room-select" name="room" required>
                                 <option value="">Select a category...</option>
                                 <option value="standard">Single Standard</option>
                                 <option value="superior-single">Single Standard with Extra Bed</option>
@@ -84,23 +86,24 @@
                                 <option value="two-room">Two-Room Suite</option>
                                 <option value="other">Other / Consultation Needed</option>
                             </select>
+                            <p class="booking-capacity-note" id="capacity-note" hidden></p>
                         </div>
 
-                        <div class="field-full" id="price-summary-container" style="display: none; background: #edf2f7; border: 1px solid #cbd5e1; border-radius: 6px; padding: 18px 20px; margin-top: 4px;">
-                            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
-                                <span style="font-size: 13px; font-weight: 600; color: #7186a3; text-transform: uppercase; letter-spacing: 0.8px;">
+                        <div class="field-full price-summary" id="price-summary-container">
+                            <div class="price-summary-row">
+                                <span class="price-summary-label">
                                     Estimated Rate (<span id="calc-nights-count">0</span>):
                                 </span>
-                                <span id="calc-total-price" style="font-size: 22px; font-weight: 700; color: #1d3461;">0 UAH</span>
+                                <span class="price-summary-total" id="calc-total-price">0</span>
                             </div>
-                            <p style="margin: 8px 0 0; font-size: 13px; color: #626d7c; line-height: 1.5;">
+                            <p class="price-summary-note">
                                 * A tourist tax of <strong>45 UAH/night</strong> per guest may apply in accordance with the Tax Code of Ukraine.
                             </p>
                         </div>
 
                         <div class="field-full">
                             <label class="field-label" for="guest-wishes">Special Requests & Comments</label>
-                            <textarea class="field-textarea" id="guest-wishes"
+                            <textarea class="field-textarea" id="guest-wishes" name="wishes" maxlength="1000"
                                 placeholder="Estimated arrival time, extra requirements, or questions..."></textarea>
                         </div>
 
@@ -120,7 +123,7 @@
                             </label>
                         </div>
 
-                        <div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none;">
+                        <div class="honeypot-field" aria-hidden="true">
                             <input type="text" id="user-website" name="website_url" tabindex="-1" autocomplete="off">
                         </div>
 
@@ -136,176 +139,6 @@
     </main>
 
     <site-footer></site-footer>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", async () => {
-            const pageLoadedAt = Date.now();
-
-            const urlParams = new URLSearchParams(window.location.search);
-            const roomParam = urlParams.get("room");
-            const roomSelect = document.getElementById("room-select");
-
-            if (roomParam && roomSelect) {
-                const exists = Array.from(roomSelect.options).some(opt => opt.value === roomParam);
-                if (exists) {
-                    roomSelect.value = roomParam;
-                }
-            }
-
-            const checkinInput = document.getElementById("checkin-date");
-            const checkoutInput = document.getElementById("checkout-date");
-            const now = new Date();
-            const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-
-            checkinInput.min = todayStr;
-            checkoutInput.min = todayStr;
-
-            let roomPrices = {};
-
-            try {
-                const res = await fetch("rooms.json");
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.rooms) {
-                        data.rooms.forEach(r => {
-                            if (r.id && r.price) {
-                                roomPrices[r.id] = Number(r.price);
-                            }
-                        });
-                    }
-                }
-            } catch (e) {
-                console.warn("Could not load rooms.json for price calculation:", e);
-            }
-
-            function updatePriceEstimate() {
-                const container = document.getElementById("price-summary-container");
-                const nightsCountEl = document.getElementById("calc-nights-count");
-                const totalPriceEl = document.getElementById("calc-total-price");
-
-                const checkinVal = checkinInput.value;
-                const checkoutVal = checkoutInput.value;
-                const roomVal = roomSelect.value;
-
-                if (!checkinVal || !checkoutVal) {
-                    container.style.display = "none";
-                    return;
-                }
-
-                const d1 = new Date(checkinVal);
-                const d2 = new Date(checkoutVal);
-                const diffTime = d2.getTime() - d1.getTime();
-                const nights = Math.round(diffTime / (1000 * 60 * 60 * 24));
-
-                if (nights <= 0) {
-                    container.style.display = "none";
-                    return;
-                }
-
-                nightsCountEl.textContent = nights === 1 ? "1 night" : `${nights} nights`;
-
-                const pricePerNight = roomPrices[roomVal];
-
-                if (pricePerNight && !isNaN(pricePerNight)) {
-                    const total = nights * pricePerNight;
-                    totalPriceEl.textContent = `${new Intl.NumberFormat("en-US").format(total)} UAH`;
-                } else {
-                    totalPriceEl.textContent = "Check with front desk";
-                }
-
-                container.style.display = "block";
-            }
-
-            checkinInput.addEventListener("change", () => {
-                if (checkinInput.value) {
-                    checkoutInput.min = checkinInput.value;
-                    if (checkoutInput.value && checkoutInput.value <= checkinInput.value) {
-                        checkoutInput.value = "";
-                    }
-                }
-                updatePriceEstimate();
-            });
-
-            checkoutInput.addEventListener("change", updatePriceEstimate);
-            roomSelect.addEventListener("change", updatePriceEstimate);
-
-            updatePriceEstimate();
-
-            const form = document.getElementById("booking-form");
-            const statusBox = document.getElementById("form-status-box");
-            const submitBtn = document.getElementById("submit-btn");
-
-            const WORKER_URL = "https://sleeport-booking-api.kravchenkoruslan2005.workers.dev";
-
-            form.addEventListener("submit", async (e) => {
-                e.preventDefault();
-
-                const honeypotEl = document.getElementById("user-website");
-                if (honeypotEl && honeypotEl.value.trim() !== "") {
-                    statusBox.className = "form-status success";
-                    statusBox.textContent = "Your request has been received! The front desk will contact you to confirm details.";
-                    form.reset();
-                    updatePriceEstimate();
-                    return;
-                }
-
-                const secondsSinceLoad = (Date.now() - pageLoadedAt) / 1000;
-                if (secondsSinceLoad < 3) {
-                    statusBox.className = "form-status error";
-                    statusBox.textContent = "Please verify your form details.";
-                    return;
-                }
-
-                submitBtn.disabled = true;
-                submitBtn.textContent = "Sending...";
-                statusBox.className = "form-status";
-                statusBox.textContent = "";
-
-                const lastName = document.getElementById("guest-last-name").value.trim();
-                const firstName = document.getElementById("guest-first-name").value.trim();
-                const fullName = `${firstName} ${lastName}`.trim();
-
-                const selectedRoomText = roomSelect.options[roomSelect.selectedIndex].text;
-
-                try {
-                    const response = await fetch(WORKER_URL, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({
-                            name: fullName,
-                            phone: document.getElementById("guest-phone").value.trim(),
-                            checkin: checkinInput.value,
-                            checkout: checkoutInput.value,
-                            room: selectedRoomText,
-                            guests: document.getElementById("guests-count").value,
-                            wishes: document.getElementById("guest-wishes").value.trim(),
-                            trap: honeypotEl ? honeypotEl.value : ""
-                        })
-                    });
-
-                    const result = await response.json();
-
-                    if (response.ok && result.ok) {
-                        statusBox.className = "form-status success";
-                        statusBox.textContent = "Your request has been received! The front desk will contact you to confirm details.";
-                        form.reset();
-                        updatePriceEstimate();
-                    } else {
-                        throw new Error(result.error || "Submission error");
-                    }
-                } catch (err) {
-                    console.error(err);
-                    statusBox.className = "form-status error";
-                    statusBox.textContent = "Could not send the booking request online. Please call reception at +380 96 375 95 30.";
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = "Submit Booking Request";
-                }
-            });
-        });
-    </script>
 </body>
 
 </html>

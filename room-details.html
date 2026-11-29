@@ -4,11 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#829cbc">
     <title>Номер у готелі Sleeport у Дніпрі — опис, площа та зручності</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="images/icon.png">
-    <link rel="preload" href="fonts/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <script src="layout.js" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/icon.png">
+    <link rel="preload" href="/fonts/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/layout.js" defer></script>
+    <script src="/room-details.js" defer></script>
     <meta name="robots" content="noindex, follow">
     <meta name="description"
         content="Детальна інформація про номер готелю Sleeport: площа, місткість, типи ліжок та комплектація.">
@@ -28,13 +30,13 @@
                 <p>Завантаження інформації про номер...</p>
             </div>
 
-            <div id="details-error" class="details-error" style="display: none;">
+            <div id="details-error" class="details-error" hidden>
                 <h2 class="section-title">Номер не знайдено</h2>
                 <p class="content-text">Можливо, категорію було змінено або посилання недійсне.</p>
                 <a href="/rooms" class="about-button">Повернутися до номерного фонду</a>
             </div>
 
-            <article id="details-content" class="details-wrapper" style="display: none;">
+            <article id="details-content" class="details-wrapper" hidden>
                 
                 <header class="details-header">
                     <span class="page-eyebrow" id="room-category-badge">КАТЕГОРІЯ НОМЕРА</span>
@@ -46,7 +48,7 @@
                     <div class="details-main-image-wrap">
                         <button type="button" class="details-nav-arrow details-nav-prev" id="details-prev-btn"
                             aria-label="Попереднє фото">&#8592;</button>
-                        <img id="main-view-image" src="" alt="Фото номера" class="details-main-img">
+                        <img id="main-view-image" alt="Фото номера" class="details-main-img">
                         <button type="button" class="details-nav-arrow details-nav-next" id="details-next-btn"
                             aria-label="Наступне фото">&#8594;</button>
                     </div>
@@ -117,7 +119,7 @@
         <button type="button" class="lightbox-nav-arrow lightbox-prev" id="lightbox-prev-btn"
             aria-label="Попереднє фото">&#8592;</button>
         <div class="lightbox-content">
-            <img src="" alt="" class="lightbox-img" id="lightbox-img">
+            <img alt="" class="lightbox-img" id="lightbox-img">
             <div class="lightbox-caption" id="lightbox-caption"></div>
         </div>
         <button type="button" class="lightbox-nav-arrow lightbox-next" id="lightbox-next-btn"
@@ -125,8 +127,6 @@
     </div>
 
     <site-footer></site-footer>
-
-    <script src="room-details.js" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,237 @@
+const BOOKING_ENDPOINT = 'https://sleeport-booking-api.kravchenkoruslan2005.workers.dev';
+const BOOKING_MIN_FILL_SECONDS = 3;
+const BOOKING_MIN_NAME_LENGTH = 2;
+const BOOKING_LANG = document.documentElement.lang === 'en' ? 'en' : 'uk';
+const BOOKING_PREFIX = BOOKING_LANG === 'en' ? '/en' : '';
+
+const BOOKING_LABELS = {
+    uk: {
+        currency: 'грн',
+        locale: 'uk-UA',
+        priceOnRequest: 'Уточнюйте у адміністратора',
+        success: 'Заявку успішно надіслано! Черговий адміністратор зв\'яжеться з вами для підтвердження.',
+        tooFast: 'Будь ласка, перевірте правильність заповнення форми.',
+        invalidDates: 'Дата виїзду має бути пізнішою за дату заїзду.',
+        shortName: "Ім'я та прізвище мають містити щонайменше 2 символи.",
+        failure: 'Не вдалося надіслати заявку онлайн. Будь ласка, зателефонуйте на рецепцію за номером +380 96 375 95 30.',
+        sending: 'Надсилання...',
+        submit: 'Надіслати заявку на бронювання',
+        capacity: (max) => `Максимальна кількість гостей у цій категорії — ${max}. Адміністратор запропонує відповідний варіант.`,
+        fullName: (first, last) => `${last} ${first}`,
+        nights(count) {
+            const mod10 = count % 10;
+            const mod100 = count % 100;
+            if (mod10 === 1 && mod100 !== 11) return `${count} доба`;
+            if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${count} доби`;
+            return `${count} діб`;
+        }
+    },
+    en: {
+        currency: 'UAH',
+        locale: 'en-US',
+        priceOnRequest: 'Check with front desk',
+        success: 'Your request has been received! The front desk will contact you to confirm details.',
+        tooFast: 'Please verify your form details.',
+        invalidDates: 'The check-out date must be later than the check-in date.',
+        shortName: 'First and last name must be at least 2 characters long.',
+        failure: 'Could not send the booking request online. Please call reception at +380 96 375 95 30.',
+        sending: 'Sending...',
+        submit: 'Submit Booking Request',
+        capacity: (max) => `This category accommodates up to ${max} ${max === 1 ? 'guest' : 'guests'}. The front desk will suggest a suitable option.`,
+        fullName: (first, last) => `${first} ${last}`,
+        nights(count) {
+            return count === 1 ? '1 night' : `${count} nights`;
+        }
+    }
+}[BOOKING_LANG];
+
+function toLocalDateString(date) {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function countNights(checkin, checkout) {
+    if (!checkin || !checkout) return 0;
+    const start = new Date(`${checkin}T00:00:00`);
+    const end = new Date(`${checkout}T00:00:00`);
+    return Math.round((end - start) / 86400000);
+}
+
+function parseMaxGuests(capacity) {
+    const digits = String(capacity || '').match(/\d+/g);
+    return digits ? Math.max(...digits.map(Number)) : null;
+}
+
+async function loadRoomPricing() {
+    try {
+        const response = await fetch(`${BOOKING_PREFIX}/rooms.json`);
+        if (!response.ok) return {};
+        const data = await response.json();
+        return (data.rooms || []).reduce((map, room) => {
+            if (room.id) {
+                map[room.id] = {
+                    price: Number(room.price) || null,
+                    maxGuests: parseMaxGuests(room.capacity)
+                };
+            }
+            return map;
+        }, {});
+    } catch (error) {
+        console.warn(error);
+        return {};
+    }
+}
+
+function setStatus(box, type, message) {
+    box.className = type ? `form-status ${type}` : 'form-status';
+    box.textContent = message || '';
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const pageLoadedAt = Date.now();
+    const form = document.getElementById('booking-form');
+    const statusBox = document.getElementById('form-status-box');
+    const submitBtn = document.getElementById('submit-btn');
+    const roomSelect = document.getElementById('room-select');
+    const guestsSelect = document.getElementById('guests-count');
+    const checkinInput = document.getElementById('checkin-date');
+    const checkoutInput = document.getElementById('checkout-date');
+    const honeypot = document.getElementById('user-website');
+    const summary = document.getElementById('price-summary-container');
+    const nightsEl = document.getElementById('calc-nights-count');
+    const totalEl = document.getElementById('calc-total-price');
+    const capacityNote = document.getElementById('capacity-note');
+
+    const roomParam = new URLSearchParams(window.location.search).get('room');
+    if (roomParam && Array.from(roomSelect.options).some(option => option.value === roomParam)) {
+        roomSelect.value = roomParam;
+    }
+
+    const today = toLocalDateString(new Date());
+    checkinInput.min = today;
+    checkoutInput.min = today;
+
+    let pricing = {};
+
+    function updateEstimate() {
+        const room = pricing[roomSelect.value];
+        const guests = Number.parseInt(guestsSelect.value, 10) || 1;
+
+        if (room && room.maxGuests && guests > room.maxGuests) {
+            capacityNote.textContent = BOOKING_LABELS.capacity(room.maxGuests);
+            capacityNote.hidden = false;
+        } else {
+            capacityNote.hidden = true;
+        }
+
+        const nights = countNights(checkinInput.value, checkoutInput.value);
+        if (nights <= 0) {
+            summary.classList.remove('visible');
+            return;
+        }
+
+        nightsEl.textContent = BOOKING_LABELS.nights(nights);
+        totalEl.textContent = room && room.price
+            ? `${new Intl.NumberFormat(BOOKING_LABELS.locale).format(room.price * nights)} ${BOOKING_LABELS.currency}`
+            : BOOKING_LABELS.priceOnRequest;
+
+        summary.classList.add('visible');
+    }
+
+    checkinInput.addEventListener('change', () => {
+        if (checkinInput.value) {
+            // Виїзд — щонайменше наступного дня після заїзду
+            const nextDay = new Date(`${checkinInput.value}T00:00:00`);
+            nextDay.setDate(nextDay.getDate() + 1);
+            checkoutInput.min = toLocalDateString(nextDay);
+            if (checkoutInput.value && checkoutInput.value <= checkinInput.value) {
+                checkoutInput.value = '';
+            }
+        }
+        updateEstimate();
+    });
+
+    [checkoutInput, roomSelect, guestsSelect].forEach(element => {
+        element.addEventListener('change', updateEstimate);
+    });
+
+    loadRoomPricing().then(result => {
+        pricing = result;
+        updateEstimate();
+    });
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        if (honeypot.value.trim() !== '') {
+            setStatus(statusBox, 'success', BOOKING_LABELS.success);
+            form.reset();
+            updateEstimate();
+            return;
+        }
+
+        if ((Date.now() - pageLoadedAt) / 1000 < BOOKING_MIN_FILL_SECONDS) {
+            setStatus(statusBox, 'error', BOOKING_LABELS.tooFast);
+            return;
+        }
+
+        const lastNameInput = document.getElementById('guest-last-name');
+        const firstNameInput = document.getElementById('guest-first-name');
+        const shortField = [firstNameInput, lastNameInput].find(input => input.value.trim().length < BOOKING_MIN_NAME_LENGTH);
+        if (shortField) {
+            setStatus(statusBox, 'error', BOOKING_LABELS.shortName);
+            shortField.focus();
+            return;
+        }
+
+        if (countNights(checkinInput.value, checkoutInput.value) <= 0) {
+            setStatus(statusBox, 'error', BOOKING_LABELS.invalidDates);
+            checkoutInput.focus();
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = BOOKING_LABELS.sending;
+        setStatus(statusBox, '', '');
+
+        const lastName = lastNameInput.value.trim();
+        const firstName = firstNameInput.value.trim();
+
+        const payload = {
+            name: BOOKING_LABELS.fullName(firstName, lastName).trim(),
+            phone: document.getElementById('guest-phone').value.trim(),
+            checkin: checkinInput.value,
+            checkout: checkoutInput.value,
+            room: roomSelect.options[roomSelect.selectedIndex].text,
+            guests: guestsSelect.value,
+            wishes: document.getElementById('guest-wishes').value.trim(),
+            trap: honeypot.value
+        };
+
+        try {
+            const response = await fetch(BOOKING_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok || !result.ok) {
+                throw new Error(result.error || `HTTP ${response.status}`);
+            }
+
+            setStatus(statusBox, 'success', BOOKING_LABELS.success);
+            form.reset();
+            updateEstimate();
+        } catch (error) {
+            console.error(error);
+            setStatus(statusBox, 'error', BOOKING_LABELS.failure);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = BOOKING_LABELS.submit;
+            statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
+});
