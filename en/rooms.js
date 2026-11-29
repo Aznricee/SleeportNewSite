@@ -10,7 +10,6 @@ async function loadRoomsPage() {
 
         const data = await response.json();
 
-        document.title = `Sleeport hotel — ${data.title || 'Rooms'}`;
         document.getElementById('rooms-title').textContent = data.title || 'Rooms';
         document.getElementById('common-title').textContent = data.commonTitle || '';
         document.getElementById('common-description').textContent = data.commonDescription || '';
@@ -41,7 +40,7 @@ async function loadRoomsPage() {
             const article = document.createElement('article');
             article.className = 'room-card';
 
-            const detailsUrl = `room-details.html?category=${encodeURIComponent(room.id || '')}`;
+            const detailsUrl = `room-details?category=${encodeURIComponent(room.id || '')}`;
 
             const images = (room.gallery && room.gallery.length > 0)
                 ? room.gallery
@@ -160,7 +159,7 @@ async function loadRoomsPage() {
 
             const booking = document.createElement('a');
             booking.className = 'room-book-button';
-            booking.href = `booking.html?room=${encodeURIComponent(room.id || '')}`;
+            booking.href = `booking?room=${encodeURIComponent(room.id || '')}`;
             booking.textContent = 'Book now';
 
             actions.append(details, booking);

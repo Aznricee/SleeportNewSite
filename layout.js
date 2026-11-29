@@ -38,7 +38,7 @@ class SiteHeader extends HTMLElement {
                     <nav class="navigation" id="main-navigation">
                         <a href="/about">Про нас</a>
                         <a href="/rooms">Номери</a>
-                        <a href="/galery">Галерея</a>
+                        <a href="/gallery">Галерея</a>
                         <a href="/breakfast">Сніданки</a>
                         <a href="/coop">Для корпоративних клієнтів</a>
                         <a href="/contacts">Контакти</a>
@@ -117,10 +117,7 @@ class SiteHeader extends HTMLElement {
         const enLink = this.querySelector("#en-lang-link");
         if (!enLink) return;
 
-        let slug = currentPath === "/" ? "" : currentPath.replace(/^\//, "");
-        if (slug === "galery") {
-            slug = "gallery";
-        }
+        const slug = currentPath === "/" ? "" : currentPath.replace(/^\//, "");
 
         const queryString = window.location.search || "";
         const targetUrl = slug ? `/en/${slug}` : "/en/";
@@ -142,7 +139,7 @@ class SiteFooter extends HTMLElement {
                     <h3>Навігація</h3>
                     <a href="/about">Про нас</a>
                     <a href="/rooms">Номери</a>
-                    <a href="/galery">Галерея</a>
+                    <a href="/gallery">Галерея</a>
                     <a href="/breakfast">Сніданки</a>
                     <a href="/coop">Для корпоративних клієнтів</a>
                     <a href="/contacts">Контакти</a>

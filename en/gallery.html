@@ -10,9 +10,9 @@
     <link rel="stylesheet" href="../style.css">
     <script src="layout.js" defer></script>
     <link rel="canonical" href="https://sleeport.dp.ua/en/gallery">
-    <link rel="alternate" hreflang="uk" href="https://sleeport.dp.ua/galery.html">
+    <link rel="alternate" hreflang="uk" href="https://sleeport.dp.ua/gallery">
     <link rel="alternate" hreflang="en" href="https://sleeport.dp.ua/en/gallery">
-    <link rel="alternate" hreflang="x-default" href="https://sleeport.dp.ua/galery.html">
+    <link rel="alternate" hreflang="x-default" href="https://sleeport.dp.ua/gallery">
     <meta name="robots" content="index, follow">
     <meta name="description"
         content="Photo gallery of Sleeport Hotel in Dnipro: room interiors, lobby, dining area, and guest amenities.">
@@ -47,7 +47,7 @@
     <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
         <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
         <div class="lightbox-content">
-            <img src="" alt="" class="lightbox-img" id="lightbox-img">
+            <img alt="" class="lightbox-img" id="lightbox-img">
             <div class="lightbox-caption" id="lightbox-caption"></div>
         </div>
     </div>
@@ -69,7 +69,7 @@
 
         function closeLightbox() {
             lightbox.classList.remove("active");
-            lightboxImg.src = "";
+            lightboxImg.removeAttribute("src");
             document.body.style.overflow = "";
         }
 
@@ -104,7 +104,6 @@
 
                 if (data.heading) document.getElementById("gallery-heading").textContent = data.heading;
                 if (data.subheading) document.getElementById("gallery-subheading").textContent = data.subheading;
-                if (data.pageTitle) document.title = `Sleeport hotel — ${data.pageTitle}`;
 
                 filtersContainer.replaceChildren();
                 sectionsContainer.replaceChildren();

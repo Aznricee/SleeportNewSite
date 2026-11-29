@@ -11,7 +11,6 @@ async function loadBreakfastPage() {
 
         const data = await response.json();
 
-        document.title = data.title || 'Breakfast & Coffee — Sleeport';
 
         setText('page-title', data.pageTitle || 'Breakfast & Coffee');
         setText('page-description', data.pageDescription || '');

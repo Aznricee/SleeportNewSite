@@ -78,6 +78,7 @@
                             <select class="field-select" id="room-select" required>
                                 <option value="">Оберіть категорію...</option>
                                 <option value="standard">Стандарт одномісний</option>
+                                <option value="superior-single">Стандарт одномісний з додатковим місцем</option>
                                 <option value="standard-double">Стандарт двомісний</option>
                                 <option value="small-double">Двомісний маленький</option>
                                 <option value="superior-double">Двомісний покращений</option>
@@ -155,7 +156,8 @@
 
             const checkinInput = document.getElementById("checkin-date");
             const checkoutInput = document.getElementById("checkout-date");
-            const todayStr = new Date().toISOString().split("T")[0];
+            const now = new Date();
+            const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
             checkinInput.min = todayStr;
             checkoutInput.min = todayStr;
@@ -203,7 +205,12 @@
                     return;
                 }
 
-                const nightsLabel = nights === 1 ? "1 доба" : `${nights} доби`;
+                const mod10 = nights % 10;
+                const mod100 = nights % 100;
+                let nightsWord = "діб";
+                if (mod10 === 1 && mod100 !== 11) nightsWord = "доба";
+                else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) nightsWord = "доби";
+                const nightsLabel = `${nights} ${nightsWord}`;
                 nightsCountEl.textContent = nightsLabel;
 
                 const pricePerNight = roomPrices[roomVal];

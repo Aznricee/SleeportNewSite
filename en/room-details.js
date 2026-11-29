@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function renderRoomDetails(room, globalData) {
-        document.title = `Sleeport hotel — ${room.name}`;
+        document.title = `${room.name} — Sleeport Hotel in Dnipro`;
 
         document.getElementById("room-category-badge").textContent =
             `${String(room.number || "").padStart(2, "0")} / ROOM CATEGORY`;
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.getElementById("sidebar-price-val").textContent = priceFormatted;
 
         const bookingBtn = document.getElementById("book-room-btn");
-        bookingBtn.href = `booking.html?room=${encodeURIComponent(room.id)}`;
+        bookingBtn.href = `booking?room=${encodeURIComponent(room.id)}`;
 
         const amenitiesList = document.getElementById("room-amenities");
         amenitiesList.replaceChildren();

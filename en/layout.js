@@ -22,17 +22,17 @@ class SiteHeaderEn extends HTMLElement {
                         </button>
                     </div>
                     <div class="language-switch">
-                        <a href="../index.html" id="ua-lang-link">UA</a>
+                        <a href="/" id="ua-lang-link">UA</a>
                         <span>|</span>
-                        <a href="/en/index" class="active">EN</a>
+                        <a href="/en/" class="active">EN</a>
                     </div>
                 </div>
             </div>
 
             <div class="main-header">
                 <div class="header-container">
-                    <a href="/en/index" class="logo">
-                        <img src="../images/logo.webp" alt="Sleeport" height="40">
+                    <a href="/en/" class="logo">
+                        <img src="/images/logo.webp" alt="Sleeport" height="40">
                     </a>
                     
                     <nav class="navigation" id="main-navigation">
@@ -91,11 +91,21 @@ class SiteHeaderEn extends HTMLElement {
         });
     }
 
+    getNormalizedPath() {
+        let path = window.location.pathname
+            .replace(/\.html$/, "")
+            .replace(/\/index$/, "/");
+        if (path.length > 1 && path.endsWith("/")) {
+            path = path.slice(0, -1);
+        }
+        return path || "/en";
+    }
+
     highlightActiveLink() {
-        const currentFile = window.location.pathname.split("/").pop() || "index.html";
+        const currentPath = this.getNormalizedPath();
         const links = this.querySelectorAll(".navigation a");
         links.forEach(link => {
-            if (link.getAttribute("href") === currentFile) {
+            if (link.getAttribute("href") === currentPath) {
                 link.classList.add("active");
                 link.style.fontWeight = "600";
             }
@@ -103,17 +113,13 @@ class SiteHeaderEn extends HTMLElement {
     }
 
     setupLanguageSwitcher() {
-        const currentFile = window.location.pathname.split("/").pop() || "index.html";
+        const currentPath = this.getNormalizedPath();
         const uaLink = this.querySelector("#ua-lang-link");
         if (!uaLink) return;
 
-        let targetUaFile = currentFile;
-        if (currentFile === "gallery.html") {
-            targetUaFile = "galery.html";
-        }
-
+        const slug = currentPath.replace(/^\/en\/?/, "");
         const queryString = window.location.search || "";
-        uaLink.setAttribute("href", `../${targetUaFile}${queryString}`);
+        uaLink.setAttribute("href", `/${slug}${queryString}`);
     }
 }
 
@@ -123,7 +129,7 @@ class SiteFooterEn extends HTMLElement {
         <footer class="footer">
             <div class="footer-container">
                 <div class="footer-column footer-about">
-                    <a href="/en/index" class="footer-logo">Sleeport</a>
+                    <a href="/en/" class="footer-logo">Sleeport</a>
                     <p>Comfortable stay<br>and coziness in every detail.</p>
                 </div>
 

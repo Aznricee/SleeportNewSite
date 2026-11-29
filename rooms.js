@@ -12,7 +12,6 @@ async function loadRoomsPage() {
 
         const data = await response.json();
 
-        document.title = `Номери та ціни у готелі Sleeport у Дніпрі`;
 
         document.getElementById('rooms-title').textContent =
             data.title || 'Номери';
@@ -59,7 +58,7 @@ async function loadRoomsPage() {
             const article = document.createElement('article');
             article.className = 'room-card';
 
-            const detailsUrl = `room-details.html?category=${encodeURIComponent(room.id || '')}`;
+            const detailsUrl = `room-details?category=${encodeURIComponent(room.id || '')}`;
 
             const images = (room.gallery && room.gallery.length > 0)
                 ? room.gallery
@@ -181,7 +180,7 @@ async function loadRoomsPage() {
 
             const booking = document.createElement('a');
             booking.className = 'room-book-button';
-            booking.href = `booking.html?room=${encodeURIComponent(room.id || '')}`;
+            booking.href = `booking?room=${encodeURIComponent(room.id || '')}`;
             booking.textContent = 'Забронювати';
 
             actions.append(details, booking);
