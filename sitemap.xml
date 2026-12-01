@@ -146,6 +146,24 @@
         <priority>0.7</priority>
     </url>
 
+    <!-- Часті питання -->
+    <url>
+        <loc>https://sleeport.dp.ua/faq</loc>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://sleeport.dp.ua/faq"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sleeport.dp.ua/en/faq"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://sleeport.dp.ua/faq"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://sleeport.dp.ua/en/faq</loc>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://sleeport.dp.ua/faq"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sleeport.dp.ua/en/faq"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://sleeport.dp.ua/faq"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+
     <!-- Правила та конфіденційність -->
     <url>
         <loc>https://sleeport.dp.ua/rules</loc>

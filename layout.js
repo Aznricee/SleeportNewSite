@@ -28,6 +28,7 @@ const SITE_TEXT = {
             ['/contacts', 'Контакти'],
             ['/rules', 'Правила готелю']
         ],
+        faq: ['/faq', 'Часті питання'],
         bookShort: 'Забронювати',
         bookLong: 'Забронювати номер',
         footerTagline: 'Комфортний відпочинок<br>та затишок у кожній деталі.',
@@ -56,6 +57,7 @@ const SITE_TEXT = {
             ['/en/contacts', 'Contacts'],
             ['/en/rules', 'Hotel Rules']
         ],
+        faq: ['/en/faq', 'FAQ'],
         bookShort: 'Book Now',
         bookLong: 'Book a Room',
         footerTagline: 'Comfortable stay<br>and coziness in every detail.',
@@ -143,6 +145,7 @@ class SiteHeader extends HTMLElement {
 
                     <nav class="navigation" id="main-navigation">
                         ${navLinks}
+                        <a href="${SITE_TEXT.faq[0]}" class="mobile-nav-link">${SITE_TEXT.faq[1]}</a>
                         <a href="${SITE_TEXT.prefix}/booking" class="mobile-booking-link">${SITE_TEXT.bookLong}</a>
                     </nav>
 
@@ -220,6 +223,7 @@ class SiteFooter extends HTMLElement {
                 <div class="footer-column">
                     <h3>${SITE_TEXT.footerNav}</h3>
                     ${navLinks}
+                    <a href="${SITE_TEXT.faq[0]}">${SITE_TEXT.faq[1]}</a>
                 </div>
 
                 <div class="footer-column">
