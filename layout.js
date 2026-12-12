@@ -6,6 +6,12 @@ const SITE_CONTACTS = {
     ],
     telegram: 'https://t.me/HotelSleeport',
     viber: 'viber://chat?number=%2B380963759530',
+    // Посилання на інші готелі мережі: порожній url = заглушка (поки сайт не готовий)
+    partners: [
+        { name: 'Newport', url: '' },
+        { name: 'Hiport apart', url: '' }
+    ],
+    developerUrl: 'https://aznricee.github.io/',
     mapEmbed: 'https://www.google.com/maps?q=%D0%BC.+%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE,+%D0%B2%D1%83%D0%BB.+%D0%A2%D0%B5%D0%B0%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0,+5&output=embed'
 };
 
@@ -38,6 +44,10 @@ const SITE_TEXT = {
         address: 'м. Дніпро, вул. Театральна, буд. 5',
         mapTitle: 'Розташування Sleeport Hotel на Google Maps',
         rights: 'Усі права захищено.',
+        footerPartners: 'Наші інші готелі',
+        partnerSoon: 'Сайт незабаром',
+        developerLabel: 'Розробка сайту:',
+        developerName: 'Кравченко Руслан',
         rules: 'Правила проживання та бронювання',
         privacy: 'Політика конфіденційності'
     },
@@ -67,6 +77,10 @@ const SITE_TEXT = {
         address: 'Dnipro, 5 Teatralna Str.',
         mapTitle: 'Sleeport Hotel Location on Google Maps',
         rights: 'All rights reserved.',
+        footerPartners: 'Our other hotels',
+        partnerSoon: 'Website coming soon',
+        developerLabel: 'Website by',
+        developerName: 'Kravchenko Ruslan',
         rules: 'Accommodation & Booking Rules',
         privacy: 'Privacy Policy'
     }
@@ -209,6 +223,10 @@ class SiteHeader extends HTMLElement {
 class SiteFooter extends HTMLElement {
     connectedCallback() {
         const navLinks = SITE_TEXT.nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('');
+        const partnerLinks = SITE_CONTACTS.partners.map(({ name, url }) => url
+            ? `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`
+            : `<a href="#" class="footer-partner-placeholder" aria-disabled="true" title="${SITE_TEXT.partnerSoon}">${name}</a>`
+        ).join('');
         const phoneLinks = SITE_CONTACTS.phones.map(phone => `<a href="tel:${phone.tel}">${phone.display}</a>`).join('');
 
         this.innerHTML = `
@@ -217,6 +235,10 @@ class SiteFooter extends HTMLElement {
                 <div class="footer-column footer-about">
                     <a href="${SITE_TEXT.home}" class="footer-logo">Sleeport</a>
                     <p>${SITE_TEXT.footerTagline}</p>
+                    <div class="footer-partners">
+                        <h3>${SITE_TEXT.footerPartners}</h3>
+                        ${partnerLinks}
+                    </div>
                 </div>
 
                 <div class="footer-column">
@@ -250,9 +272,14 @@ class SiteFooter extends HTMLElement {
                 <p>© ${new Date().getFullYear()} Sleeport. ${SITE_TEXT.rights}</p>
                 <a href="${SITE_TEXT.prefix}/rules">${SITE_TEXT.rules}</a>
                 <a href="${SITE_TEXT.prefix}/privacy">${SITE_TEXT.privacy}</a>
+                <p class="footer-developer">${SITE_TEXT.developerLabel} <a href="${SITE_CONTACTS.developerUrl}" target="_blank" rel="noopener">${SITE_TEXT.developerName}</a></p>
             </div>
         </footer>
         `;
+
+        this.querySelectorAll('.footer-partner-placeholder').forEach(link => {
+            link.addEventListener('click', event => event.preventDefault());
+        });
     }
 }
 
