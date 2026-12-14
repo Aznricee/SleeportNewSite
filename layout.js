@@ -8,7 +8,7 @@ const SITE_CONTACTS = {
     viber: 'viber://chat?number=%2B380963759530',
     // Посилання на інші готелі мережі: порожній url = заглушка (поки сайт не готовий)
     partners: [
-        { name: 'Newport', url: '' },
+        { name: 'Newport', url: 'https://newporthotel.dp.ua/' },
         { name: 'Hiport apart', url: '' }
     ],
     developerUrl: 'https://aznricee.github.io/',
