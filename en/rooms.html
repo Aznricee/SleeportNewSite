@@ -43,10 +43,13 @@
 
             <section class="rooms-common" data-pending aria-labelledby="common-title">
                 <h2 class="section-title" id="common-title">Standard Room Amenities</h2>
-                <p class="content-text" id="common-description"></p>
-                <ul class="room-features" id="common-features"></ul>
-                <p class="rooms-common-note" id="common-note"></p>
-                <p class="rooms-add-note" id="add-note"></p>
+                <button class="rooms-common-toggle" id="common-toggle" type="button" aria-expanded="false" aria-controls="common-details">Show amenities</button>
+                <div class="rooms-common-details" id="common-details">
+                    <p class="content-text" id="common-description"></p>
+                    <ul class="room-features" id="common-features"></ul>
+                    <p class="rooms-common-note" id="common-note"></p>
+                    <p class="rooms-add-note" id="add-note"></p>
+                </div>
             </section>
 
             <section class="rooms-list" data-pending id="rooms-list" aria-label="Room categories">

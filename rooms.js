@@ -19,6 +19,8 @@ const ROOMS_LABELS = {
         period: 'доба',
         fallbackTitle: 'Номери',
         contactsLink: 'Контакти готелю ↗',
+        showAmenities: 'Показати зручності',
+        hideAmenities: 'Сховати зручності',
         locale: 'uk-UA'
     },
     en: {
@@ -38,6 +40,8 @@ const ROOMS_LABELS = {
         period: 'night',
         fallbackTitle: 'Rooms',
         contactsLink: 'Hotel Contacts ↗',
+        showAmenities: 'Show amenities',
+        hideAmenities: 'Hide amenities',
         locale: 'en-US'
     }
 }[ROOMS_LANG];
@@ -218,4 +222,18 @@ async function loadRoomsPage() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', loadRoomsPage);
+// На телефоні список зручностей згорнутий; на ширших екранах кнопка прихована (style.css)
+function setupCommonToggle() {
+    const button = document.getElementById('common-toggle');
+    const details = document.getElementById('common-details');
+    button.addEventListener('click', () => {
+        const open = details.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? ROOMS_LABELS.hideAmenities : ROOMS_LABELS.showAmenities;
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    setupCommonToggle();
+    loadRoomsPage();
+});

@@ -106,6 +106,16 @@ function getAlternateLanguageUrl() {
     return `${slug ? `/en/${slug}` : '/en/'}${query}`;
 }
 
+// Header phone: a call link on phones (touch only and a small screen), a copy button elsewhere
+const IS_PHONE = window.matchMedia('(hover: none) and (pointer: coarse)').matches
+    && Math.min(window.screen.width, window.screen.height) <= 600;
+
+function phoneItem(phone, extraClass = '') {
+    return IS_PHONE
+        ? `<a class="phone-copy${extraClass}" href="tel:${phone.tel}">${phone.display}</a>`
+        : `<button class="phone-copy${extraClass}" type="button" data-phone="${phone.display}" title="${SITE_TEXT.copyTitle}" aria-live="polite">${phone.display}</button>`;
+}
+
 async function copyPhone(button) {
     const phone = button.dataset.phone;
 
@@ -140,8 +150,8 @@ class SiteHeader extends HTMLElement {
                 <div class="top-bar-container">
                     <div class="phone-numbers">
                         <a href="mailto:${SITE_CONTACTS.email}">${SITE_CONTACTS.email}</a>
-                        <button class="phone-copy" type="button" data-phone="${mainPhone.display}" title="${SITE_TEXT.copyTitle}" aria-live="polite">${mainPhone.display}</button>
-                        <button class="phone-copy secondary-phone" type="button" data-phone="${secondPhone.display}" title="${SITE_TEXT.copyTitle}" aria-live="polite">${secondPhone.display}</button>
+                        ${phoneItem(mainPhone)}
+                        ${phoneItem(secondPhone, ' secondary-phone')}
                     </div>
                     <div class="language-switch">
                         <a href="/" class="${SITE_LANG === 'uk' ? 'active' : ''}" data-lang="uk" hreflang="uk">UA</a>
@@ -175,7 +185,7 @@ class SiteHeader extends HTMLElement {
         </header>
         `;
 
-        this.querySelectorAll('.phone-copy').forEach(button => {
+        this.querySelectorAll('button.phone-copy').forEach(button => {
             button.addEventListener('click', () => copyPhone(button));
         });
 
@@ -211,18 +221,30 @@ class SiteHeader extends HTMLElement {
         });
     }
 
-    // The top bar slides away after 120px of scrolling and returns near the top of the page.
-    // The gap between the two limits prevents flickering. While the mobile menu is open the
-    // header stays full: a transform on .header would break the menu's fixed position.
+    // The top bar slides away when scrolling down past 120px. It returns after 80px of scrolling
+    // up or near the top of the page. turnY is where the scroll direction last changed; limiting
+    // y to the page height ignores the bounce at the end of the page on iPhones.
+    // While the mobile menu is open the header stays full: a transform on .header would break
+    // the menu's fixed position.
     initCompactHeader() {
         const header = this.querySelector('.header');
-        const update = () => {
+        let lastY = window.scrollY;
+        let turnY = lastY;
+        window.addEventListener('scroll', () => {
+            const maxY = document.documentElement.scrollHeight - window.innerHeight;
+            const y = Math.max(0, Math.min(window.scrollY, maxY));
+            const compact = header.classList.contains('header-compact');
+            if (compact ? y > lastY : y < lastY) turnY = y;
+            lastY = y;
             if (document.body.classList.contains('menu-locked')) return;
-            const limit = header.classList.contains('header-compact') ? 40 : 120;
-            header.classList.toggle('header-compact', window.scrollY > limit);
-        };
-        window.addEventListener('scroll', update, { passive: true });
-        update();
+            if (compact && (y <= 40 || turnY - y >= 80)) {
+                header.classList.remove('header-compact');
+                turnY = y;
+            } else if (!compact && y > 120 && y - turnY >= 20) {
+                header.classList.add('header-compact');
+                turnY = y;
+            }
+        }, { passive: true });
     }
 
     highlightActiveLink() {
