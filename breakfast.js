@@ -15,13 +15,13 @@ const MENU_LABELS = {
         locale: 'uk-UA'
     },
     en: {
-        pageTitle: 'Breakfast & Coffee',
-        breakfastTitle: 'Breakfast Menu',
-        coffeeTitle: 'Coffee Menu',
+        pageTitle: 'Breakfast and coffee',
+        breakfastTitle: 'Breakfast menu',
+        coffeeTitle: 'Coffee menu',
         currency: 'UAH',
-        priceOnRequest: 'Check price',
-        breakfastError: 'Failed to load breakfast items.',
-        coffeeError: 'Failed to load coffee menu.',
+        priceOnRequest: 'Price on request',
+        breakfastError: 'The breakfast menu could not be loaded.',
+        coffeeError: 'The coffee menu could not be loaded.',
         coffeeEmpty: 'Coffee menu is currently being updated.',
         itemsEmpty: 'Menu items are currently being updated.',
         locale: 'en-US'

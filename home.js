@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Не крутимо карусель у фоновій вкладці
+    // The carousel stops while the browser tab is in the background
     document.addEventListener('visibilitychange', restart);
 
     showSlide(0);

@@ -1,8 +1,9 @@
-// Date picker with room totals on the home page (UA and EN), no libraries.
+// Date and guest picker with room totals on the home page (UA and EN), no libraries.
 // Rooms and prices come from rooms.json, so a price change there updates this block too.
-// The total is price × nights, the same as on the booking page. With empty or wrong dates
-// the cards show the price per night. Each button opens the booking form with the room and
-// dates filled in through the URL: /booking?room=…&checkin=yyyy-mm-dd&checkout=yyyy-mm-dd.
+// Only rooms that fit the chosen number of guests are listed. The total is price × nights;
+// for 3–4 guests rooms with priceExtended use that price, the same as on the booking page. With empty
+// or wrong dates the cards show the price per night. Each button opens the booking form with
+// everything filled in: /booking?room=…&guests=…&checkin=yyyy-mm-dd&checkout=yyyy-mm-dd.
 // Availability is not checked here. The price change warning (notice.json) is added by
 // notice.js, which looks for the ids checkin-date, checkout-date and price-summary-container.
 (() => {
@@ -12,10 +13,10 @@
         locale: 'en-US',
         currency: 'UAH',
         perNight: '/ night',
-        book: 'Book',
+        book: 'Book now',
         bookRoom: name => `Book: ${name}`,
         pickDates: 'Choose check-in and check-out dates to see the total for your stay.',
-        summary: nights => `Total for ${nights === 1 ? '1 night' : `${nights} nights`}, tourist tax not included. The front desk confirms availability.`,
+        summary: nights => `Total for ${nights === 1 ? '1 night' : `${nights} nights`}, tourist tax not included. The reception will confirm availability.`,
         failure: 'Could not load the prices.',
         openForm: 'Open the booking form'
     } : {
@@ -32,9 +33,10 @@
 
     const checkin = document.getElementById('checkin-date');
     const checkout = document.getElementById('checkout-date');
+    const guests = document.getElementById('guests-count');
     const summary = document.getElementById('price-summary-container');
     const list = document.getElementById('stay-rooms');
-    if (!checkin || !checkout || !summary || !list) return;
+    if (!checkin || !checkout || !guests || !summary || !list) return;
 
     let rooms = [];
 
@@ -66,12 +68,12 @@
     function bookingUrl(roomId, nights) {
         const params = new URLSearchParams();
         if (roomId) params.set('room', roomId);
+        params.set('guests', guests.value);
         if (nights) {
             params.set('checkin', checkin.value);
             params.set('checkout', checkout.value);
         }
-        const query = params.toString();
-        return `${prefix}/booking${query && `?${query}`}`;
+        return `${prefix}/booking?${params}`;
     }
 
     function element(tag, className, text) {
@@ -81,9 +83,17 @@
         return node;
     }
 
+    function maxGuests(room) {
+        return Math.max(...(String(room.capacity).match(/\d+/g) || [1]).map(Number));
+    }
+
+    function nightPrice(room) {
+        return Number(guests.value) >= 3 && Number(room.priceExtended) > 0 ? room.priceExtended : room.price;
+    }
+
     function createCard(room, nights) {
         const card = element('li', 'stay-room', '');
-        const amount = new Intl.NumberFormat(labels.locale).format(room.price * (nights || 1));
+        const amount = new Intl.NumberFormat(labels.locale).format(nightPrice(room) * (nights || 1));
         const price = element('p', 'stay-room-price', `${amount} ${labels.currency}`);
         if (!nights) price.append(element('span', '', ` ${labels.perNight}`));
         const link = element('a', 'room-book-button', labels.book);
@@ -101,7 +111,9 @@
     function render() {
         const nights = countNights();
         summary.textContent = nights ? labels.summary(nights) : labels.pickDates;
-        if (rooms.length) list.replaceChildren(...rooms.map(room => createCard(room, nights)));
+        if (!rooms.length) return;
+        const suitable = rooms.filter(room => maxGuests(room) >= Number(guests.value));
+        list.replaceChildren(...suitable.map(room => createCard(room, nights)));
     }
 
     checkin.min = toIsoDate(new Date());
@@ -116,7 +128,7 @@
         }
         render();
     });
-    checkout.addEventListener('change', render);
+    [checkout, guests].forEach(field => field.addEventListener('change', render));
     render();
 
     fetch(`${prefix}/rooms.json`)

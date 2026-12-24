@@ -1,4 +1,6 @@
 const SITE_CONTACTS = {
+    name: 'Sleeport',
+    menuBreakpoint: 1200, // the same width as the burger menu media query in style.css
     email: 'sleeporthotelsleeport.dnk@gmail.com',
     phones: [
         { display: '+380 96 375 95 30', tel: '+380963759530' },
@@ -6,7 +8,7 @@ const SITE_CONTACTS = {
     ],
     telegram: 'https://t.me/HotelSleeport',
     viber: 'viber://chat?number=%2B380963759530',
-    // Посилання на інші готелі мережі: порожній url = заглушка (поки сайт не готовий)
+    // Other hotels in the footer. An empty url shows the name without a working link
     partners: [
         { name: 'Newport', url: 'https://newporthotel.dp.ua/' },
         { name: 'Hiport apart', url: '' }
@@ -25,12 +27,13 @@ const SITE_TEXT = {
         copied: 'Скопійовано ✓',
         copyTitle: 'Натисніть, щоб скопіювати номер',
         openMenu: 'Відкрити меню',
+        logoAlt: 'Готель Sleeport',
         nav: [
-            ['/about', 'Про нас'],
+            ['/about', 'Про готель'],
             ['/rooms', 'Номери'],
             ['/gallery', 'Галерея'],
             ['/breakfast', 'Сніданки'],
-            ['/coop', 'Для корпоративних клієнтів'],
+            ['/coop', 'Корпоративним клієнтам'],
             ['/contacts', 'Контакти'],
             ['/faq', 'Часті питання']
         ],
@@ -54,35 +57,36 @@ const SITE_TEXT = {
     en: {
         home: '/en/',
         prefix: '/en',
-        copyPrompt: 'Copy phone number:',
+        copyPrompt: 'Copy the phone number:',
         copied: 'Copied ✓',
         copyTitle: 'Click to copy the number',
         openMenu: 'Open menu',
+        logoAlt: 'Sleeport Hotel',
         nav: [
-            ['/en/about', 'About Us'],
+            ['/en/about', 'About'],
             ['/en/rooms', 'Rooms'],
             ['/en/gallery', 'Gallery'],
             ['/en/breakfast', 'Breakfast'],
-            ['/en/coop', 'Corporate Clients'],
+            ['/en/coop', 'Corporate clients'],
             ['/en/contacts', 'Contacts'],
             ['/en/faq', 'FAQ']
         ],
-        rulesLink: ['/en/rules', 'Hotel Rules'],
-        bookShort: 'Book Now',
-        bookLong: 'Book a Room',
-        footerTagline: 'Comfortable stay<br>and coziness in every detail.',
+        rulesLink: ['/en/rules', 'Hotel rules'],
+        bookShort: 'Book now',
+        bookLong: 'Book a room',
+        footerTagline: 'A comfortable stay<br>and coziness in every detail.',
         footerNav: 'Navigation',
         footerContacts: 'Contacts',
-        footerAddressTitle: 'Our Address',
-        address: 'Dnipro, 5 Teatralna Str.',
-        mapTitle: 'Sleeport Hotel Location on Google Maps',
+        footerAddressTitle: 'Our address',
+        address: '5 Teatralna St., Dnipro',
+        mapTitle: 'Sleeport Hotel location on Google Maps',
         rights: 'All rights reserved.',
         footerPartners: 'Our other hotels',
         partnerSoon: 'Website coming soon',
         developerLabel: 'Website by',
         developerName: 'Kravchenko Ruslan',
-        rules: 'Accommodation & Booking Rules',
-        privacy: 'Privacy Policy'
+        rules: 'Accommodation and booking rules',
+        privacy: 'Privacy policy'
     }
 }[SITE_LANG];
 
@@ -164,7 +168,7 @@ class SiteHeader extends HTMLElement {
             <div class="main-header">
                 <div class="header-container">
                     <a href="${SITE_TEXT.home}" class="logo">
-                        <img src="/images/logo.webp" alt="Sleeport" height="40">
+                        <img src="/images/logo.webp" alt="${SITE_TEXT.logoAlt}" height="40">
                     </a>
 
                     <nav class="navigation" id="main-navigation">
@@ -217,15 +221,15 @@ class SiteHeader extends HTMLElement {
             if (event.key === 'Escape' && navigation.classList.contains('open')) toggleMenu(false);
         });
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 1200 && navigation.classList.contains('open')) toggleMenu(false);
+            if (window.innerWidth > SITE_CONTACTS.menuBreakpoint && navigation.classList.contains('open')) toggleMenu(false);
         });
     }
 
     // The top bar slides away when scrolling down past 120px. It returns after 80px of scrolling
     // up or near the top of the page. turnY is where the scroll direction last changed; limiting
     // y to the page height ignores the bounce at the end of the page on iPhones.
-    // While the mobile menu is open the header stays full: a transform on .header would break
-    // the menu's fixed position.
+    // While the mobile menu is open the header stays full. The menu hangs from the bottom edge
+    // of the header (style.css), so there is never a gap between them.
     initCompactHeader() {
         const header = this.querySelector('.header');
         let lastY = window.scrollY;
@@ -261,6 +265,10 @@ class SiteHeader extends HTMLElement {
 class SiteFooter extends HTMLElement {
     connectedCallback() {
         const navLinks = SITE_TEXT.nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('');
+        // Only for a site whose main menu has no link to the rules
+        const rulesLink = SITE_TEXT.rulesLink
+            ? `<a href="${SITE_TEXT.rulesLink[0]}">${SITE_TEXT.rulesLink[1]}</a>`
+            : '';
         const partnerLinks = SITE_CONTACTS.partners.map(({ name, url }) => url
             ? `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`
             : `<a href="#" class="footer-partner-placeholder" aria-disabled="true" title="${SITE_TEXT.partnerSoon}">${name}</a>`
@@ -271,7 +279,7 @@ class SiteFooter extends HTMLElement {
         <footer class="footer">
             <div class="footer-container">
                 <div class="footer-column footer-about">
-                    <a href="${SITE_TEXT.home}" class="footer-logo">Sleeport</a>
+                    <a href="${SITE_TEXT.home}" class="footer-logo">${SITE_CONTACTS.name}</a>
                     <p>${SITE_TEXT.footerTagline}</p>
                     <div class="footer-partners">
                         <h3>${SITE_TEXT.footerPartners}</h3>
@@ -282,7 +290,7 @@ class SiteFooter extends HTMLElement {
                 <div class="footer-column">
                     <h3>${SITE_TEXT.footerNav}</h3>
                     ${navLinks}
-                    <a href="${SITE_TEXT.rulesLink[0]}">${SITE_TEXT.rulesLink[1]}</a>
+                    ${rulesLink}
                 </div>
 
                 <div class="footer-column">
@@ -291,9 +299,9 @@ class SiteFooter extends HTMLElement {
                     <a href="mailto:${SITE_CONTACTS.email}">${SITE_CONTACTS.email}</a>
                     <a href="${SITE_TEXT.prefix}/booking">${SITE_TEXT.bookLong}</a>
                     <div class="footer-messengers">
-                        <a href="${SITE_CONTACTS.telegram}" class="messenger-telegram" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+                        <a href="${SITE_CONTACTS.telegram}" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
                         <span>|</span>
-                        <a href="${SITE_CONTACTS.viber}" class="messenger-viber" target="_blank" rel="noopener noreferrer">Viber ↗</a>
+                        <a href="${SITE_CONTACTS.viber}" target="_blank" rel="noopener noreferrer">Viber ↗</a>
                     </div>
                 </div>
 
@@ -307,7 +315,7 @@ class SiteFooter extends HTMLElement {
             </div>
 
             <div class="footer-bottom">
-                <p>© ${new Date().getFullYear()} Sleeport. ${SITE_TEXT.rights}</p>
+                <p>© ${new Date().getFullYear()} ${SITE_CONTACTS.name}. ${SITE_TEXT.rights}</p>
                 <a href="${SITE_TEXT.prefix}/rules">${SITE_TEXT.rules}</a>
                 <a href="${SITE_TEXT.prefix}/privacy">${SITE_TEXT.privacy}</a>
                 <p class="footer-developer">${SITE_TEXT.developerLabel} <a href="${SITE_CONTACTS.developerUrl}" target="_blank" rel="noopener">${SITE_TEXT.developerName}</a></p>

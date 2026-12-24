@@ -1,28 +1,28 @@
 {
-  "title": "Breakfast & Coffee — Sleeport",
-  "pageTitle": "Breakfast & Coffee",
-  "pageDescription": "Delicious breakfasts, aromatic coffee, and a cozy start to your day at Sleeport.",
+  "title": "Breakfast and Fresh Coffee at Sleeport Hotel in Dnipro",
+  "pageTitle": "Breakfast and coffee",
+  "pageDescription": "Delicious breakfasts, aromatic coffee and a cozy start to your day at Sleeport.",
   "currency": "UAH",
   "serviceInfo": {
-    "title": "Breakfast Conditions",
+    "title": "Breakfast terms",
     "items": [
       {
-        "label": "Serving Hours",
-        "value": "8:00 AM - 10:30 AM"
+        "label": "Serving hours",
+        "value": "08:00–10:30"
       },
       {
-        "label": "Coffee with Breakfast",
-        "value": "Any coffee from our menu — 35 UAH"
+        "label": "Coffee with breakfast",
+        "value": "Any coffee — 35 UAH"
       },
       {
-        "label": "Tea with Breakfast",
-        "value": "Complimentary"
+        "label": "Tea with breakfast",
+        "value": "Free of charge"
       }
     ]
   },
   "breakfast": {
-    "title": "Breakfast Menu",
-    "description": "Choose your favorites and create your ideal morning meal.",
+    "title": "Breakfast menu",
+    "description": "Choose the dishes you like and put together your ideal breakfast.",
     "items": [
       {
         "id": "breakfast-01",
@@ -207,12 +207,12 @@
     ]
   },
   "coffee": {
-    "title": "Coffee Menu",
-    "description": "From classic hot espresso drinks to refreshing cold specialties.",
+    "title": "Coffee menu",
+    "description": "From classic hot coffee to refreshing cold drinks.",
     "categories": [
       {
         "id": "hot-coffee",
-        "title": "Hot Coffee",
+        "title": "Hot coffee",
         "items": [
           {
             "id": "coffee-01",
@@ -267,7 +267,7 @@
       },
       {
         "id": "cold-coffee",
-        "title": "Cold Coffee",
+        "title": "Cold coffee",
         "items": [
           {
             "id": "coffee-08",
@@ -297,5 +297,5 @@
       }
     ]
   },
-  "note": "Dish availability and current prices can be verified with hotel administration."
+  "note": "Dish availability and current prices can be checked with the hotel reception."
 }

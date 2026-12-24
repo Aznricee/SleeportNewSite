@@ -19,29 +19,29 @@ const ROOMS_LABELS = {
         period: 'доба',
         fallbackTitle: 'Номери',
         contactsLink: 'Контакти готелю ↗',
-        showAmenities: 'Показати зручності',
-        hideAmenities: 'Сховати зручності',
+        showCommon: 'Показати перелік',
+        hideCommon: 'Згорнути перелік',
         locale: 'uk-UA'
     },
     en: {
-        loadError: 'Unable to load rooms. Please refresh the page or call the hotel.',
-        empty: 'Room categories are currently not published.',
+        loadError: 'Room information could not be loaded. Please refresh the page or call the hotel.',
+        empty: 'Room categories are not published yet.',
         category: 'CATEGORY',
         inRoom: 'In the room:',
         details: 'Details',
         book: 'Book now',
-        priceOnRequest: 'Check price',
+        priceOnRequest: 'Price on request',
         photo: 'photo',
-        prevPhoto: 'Previous image',
-        nextPhoto: 'Next image',
-        moreAbout: 'More details about',
-        fallbackAlt: 'Hotel Room',
+        prevPhoto: 'Previous photo',
+        nextPhoto: 'Next photo',
+        moreAbout: 'More about',
+        fallbackAlt: 'Hotel room',
         currency: 'UAH',
         period: 'night',
         fallbackTitle: 'Rooms',
-        contactsLink: 'Hotel Contacts ↗',
-        showAmenities: 'Show amenities',
-        hideAmenities: 'Hide amenities',
+        contactsLink: 'Hotel contacts ↗',
+        showCommon: 'Show the list',
+        hideCommon: 'Hide the list',
         locale: 'en-US'
     }
 }[ROOMS_LANG];
@@ -225,11 +225,10 @@ async function loadRoomsPage() {
 // На телефоні список зручностей згорнутий; на ширших екранах кнопка прихована (style.css)
 function setupCommonToggle() {
     const button = document.getElementById('common-toggle');
-    const details = document.getElementById('common-details');
     button.addEventListener('click', () => {
-        const open = details.classList.toggle('open');
+        const open = button.closest('.rooms-common').classList.toggle('open');
         button.setAttribute('aria-expanded', String(open));
-        button.textContent = open ? ROOMS_LABELS.hideAmenities : ROOMS_LABELS.showAmenities;
+        button.textContent = open ? ROOMS_LABELS.hideCommon : ROOMS_LABELS.showCommon;
     });
 }
 

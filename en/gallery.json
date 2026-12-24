@@ -5,7 +5,7 @@
   "categories": [
     {
       "id": "rooms",
-      "title": "Rooms & Suites",
+      "title": "Rooms",
       "initialVisible": 3,
       "items": [
         {
@@ -33,40 +33,40 @@
           "alt": "Superior Double Room"
         },
         {
-          "title": "Single Standard Room",
+          "title": "Standard Single Room",
           "preview": "../images/Single/1.webp",
           "full": "../images/Single/1.webp",
-          "alt": "Single Standard Room"
+          "alt": "Standard Single Room"
         },
         {
-          "title": "Single Standard Room",
+          "title": "Standard Single Room",
           "preview": "../images/Single/2.webp",
           "full": "../images/Single/2.webp",
-          "alt": "Single Standard Room"
+          "alt": "Standard Single Room"
         },
         {
-          "title": "Single Standard Room",
+          "title": "Standard Single Room",
           "preview": "../images/Single/3.webp",
           "full": "../images/Single/3.webp",
-          "alt": "Single Standard Room"
+          "alt": "Standard Single Room"
         },
         {
-          "title": "Single Standard Room with Extra Bed",
+          "title": "Standard Single Room with Extra Bed",
           "preview": "../images/Single with add bed/1.webp",
           "full": "../images/Single with add bed/1.webp",
-          "alt": "Single Standard Room with Extra Bed"
+          "alt": "Standard Single Room with Extra Bed"
         },
         {
-          "title": "Single Standard Room with Extra Bed",
+          "title": "Standard Single Room with Extra Bed",
           "preview": "../images/Single with add bed/3.webp",
           "full": "../images/Single with add bed/3.webp",
-          "alt": "Single Standard Room with Extra Bed"
+          "alt": "Standard Single Room with Extra Bed"
         },
         {
-          "title": "Single Standard Room with Extra Bed",
+          "title": "Standard Single Room with Extra Bed",
           "preview": "../images/Single with add bed/4.webp",
           "full": "../images/Single with add bed/4.webp",
-          "alt": "Single Standard Room with Extra Bed"
+          "alt": "Standard Single Room with Extra Bed"
         },
         {
           "title": "Standard Double Room",

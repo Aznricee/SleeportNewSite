@@ -5,7 +5,7 @@ const GALLERY_LABELS = {
     uk: {
         all: 'Усі фото',
         showMore: 'Показати більше фото',
-        showLess: 'Згорнути світлини',
+        showLess: 'Згорнути фото',
         of: 'з',
         loadError: 'Не вдалося завантажити фотографії галереї. Спробуйте оновити сторінку.',
         count(count) {
@@ -18,11 +18,11 @@ const GALLERY_LABELS = {
         }
     },
     en: {
-        all: 'All Photos',
+        all: 'All photos',
         showMore: 'Show more photos',
         showLess: 'Show fewer photos',
         of: 'of',
-        loadError: 'Unable to load gallery photos. Please refresh the page.',
+        loadError: 'Gallery photos could not be loaded. Please refresh the page.',
         count(count) {
             return count === 1 ? '1 photo' : `${count} photos`;
         }

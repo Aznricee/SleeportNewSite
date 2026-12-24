@@ -1,6 +1,5 @@
 const BOOKING_ENDPOINT = 'https://sleeport-booking-api.kravchenkoruslan2005.workers.dev';
 const BOOKING_MIN_FILL_SECONDS = 3;
-const BOOKING_MIN_NAME_LENGTH = 2;
 const BOOKING_LANG = document.documentElement.lang === 'en' ? 'en' : 'uk';
 const BOOKING_PREFIX = BOOKING_LANG === 'en' ? '/en' : '';
 
@@ -12,7 +11,7 @@ const BOOKING_LABELS = {
         success: 'Заявку успішно надіслано! Черговий адміністратор зв\'яжеться з вами для підтвердження.',
         tooFast: 'Будь ласка, перевірте правильність заповнення форми.',
         invalidDates: 'Дата виїзду має бути пізнішою за дату заїзду.',
-        shortName: "Ім'я та прізвище мають містити щонайменше 2 символи.",
+        nameTooShort: 'Введіть щонайменше 2 символи.',
         failure: 'Не вдалося надіслати заявку онлайн. Будь ласка, зателефонуйте на рецепцію за номером +380 96 375 95 30.',
         sending: 'Надсилання...',
         submit: 'Надіслати заявку на бронювання',
@@ -29,15 +28,15 @@ const BOOKING_LABELS = {
     en: {
         currency: 'UAH',
         locale: 'en-US',
-        priceOnRequest: 'Check with front desk',
-        success: 'Your request has been received! The front desk will contact you to confirm details.',
-        tooFast: 'Please verify your form details.',
+        priceOnRequest: 'Please ask the reception',
+        success: 'Your request has been sent! The reception will contact you to confirm the booking.',
+        tooFast: 'Please check the form and try again.',
         invalidDates: 'The check-out date must be later than the check-in date.',
-        shortName: 'First and last name must be at least 2 characters long.',
-        failure: 'Could not send the booking request online. Please call reception at +380 96 375 95 30.',
+        nameTooShort: 'Please enter at least 2 characters.',
+        failure: 'The request could not be sent online. Please call the reception at +380 96 375 95 30.',
         sending: 'Sending...',
-        submit: 'Submit Booking Request',
-        capacity: (max) => `This category accommodates up to ${max} ${max === 1 ? 'guest' : 'guests'}. The front desk will suggest a suitable option.`,
+        submit: 'Send booking request',
+        capacity: (max) => `This category accommodates up to ${max} ${max === 1 ? 'guest' : 'guests'}. The reception will suggest a suitable option.`,
         fullName: (first, last) => `${first} ${last}`,
         nights(count) {
             return count === 1 ? '1 night' : `${count} nights`;
@@ -104,10 +103,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     const totalEl = document.getElementById('calc-total-price');
     const capacityNote = document.getElementById('capacity-note');
 
+    const firstNameInput = document.getElementById('guest-first-name');
+    const lastNameInput = document.getElementById('guest-last-name');
+
+    // The message appears next to the field, like the browser's own messages. Spaces do not count
+    function validateName(input) {
+        input.setCustomValidity(input.value.trim().length < 2 ? BOOKING_LABELS.nameTooShort : '');
+    }
+
+    [firstNameInput, lastNameInput].forEach(input => {
+        input.addEventListener('input', () => validateName(input));
+    });
+
     const params = new URLSearchParams(window.location.search);
     const roomParam = params.get('room');
     if (roomParam && Array.from(roomSelect.options).some(option => option.value === roomParam)) {
         roomSelect.value = roomParam;
+    }
+
+    const guestsParam = params.get('guests');
+    if (Array.from(guestsSelect.options).some(option => option.value === guestsParam)) {
+        guestsSelect.value = guestsParam;
     }
 
     const today = toLocalDateString(new Date());
@@ -181,17 +197,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        if ((Date.now() - pageLoadedAt) / 1000 < BOOKING_MIN_FILL_SECONDS) {
-            setStatus(statusBox, 'error', BOOKING_LABELS.tooFast);
+        validateName(firstNameInput);
+        validateName(lastNameInput);
+        if (!form.checkValidity()) {
+            form.reportValidity();
             return;
         }
 
-        const lastNameInput = document.getElementById('guest-last-name');
-        const firstNameInput = document.getElementById('guest-first-name');
-        const shortField = [firstNameInput, lastNameInput].find(input => input.value.trim().length < BOOKING_MIN_NAME_LENGTH);
-        if (shortField) {
-            setStatus(statusBox, 'error', BOOKING_LABELS.shortName);
-            shortField.focus();
+        if ((Date.now() - pageLoadedAt) / 1000 < BOOKING_MIN_FILL_SECONDS) {
+            setStatus(statusBox, 'error', BOOKING_LABELS.tooFast);
             return;
         }
 
