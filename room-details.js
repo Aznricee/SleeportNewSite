@@ -196,6 +196,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.head.appendChild(script);
     }
 
+    // Панель унизу екрана на телефоні: видима, поки картка бронювання ще нижче екрана
+    function setupBookingBar() {
+        const bar = document.getElementById('mobile-booking-bar');
+        new IntersectionObserver(([entry]) => {
+            bar.classList.toggle('visible', !entry.isIntersecting && entry.boundingClientRect.top > 0);
+        }).observe(document.querySelector('.details-booking-card'));
+    }
+
     function renderRoomDetails(room, data) {
         const currency = data.currency || labels.currency;
         const priceText = hasPrice(room.price)
@@ -213,7 +221,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('spec-bed').textContent = room.bedType || labels.defaultBed;
         document.getElementById('spec-price').textContent = priceText;
         document.getElementById('sidebar-price-val').textContent = priceText;
-        document.getElementById('book-room-btn').href = `${DETAILS_PREFIX}/booking?room=${encodeURIComponent(room.id)}`;
+        document.getElementById('bar-price-val').textContent = priceText;
+        ['book-room-btn', 'bar-book-btn'].forEach(id => {
+            document.getElementById(id).href = `${DETAILS_PREFIX}/booking?room=${encodeURIComponent(room.id)}`;
+        });
 
         const amenitiesList = document.getElementById('room-amenities');
         const amenities = Array.isArray(room.amenities) && room.amenities.length > 0
@@ -252,6 +263,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const categoryId = new URLSearchParams(window.location.search).get('category');
     if (!categoryId) {
+        document.querySelector('main').removeAttribute('data-loading');
         showError();
         return;
     }
@@ -271,8 +283,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderRoomDetails(room, data);
         loadingEl.hidden = true;
         contentEl.hidden = false;
+        setupBookingBar();
     } catch (error) {
         console.error(error);
         showError();
+    } finally {
+        document.querySelector('main').removeAttribute('data-loading');
     }
 });

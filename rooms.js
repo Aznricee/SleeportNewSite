@@ -174,12 +174,14 @@ function createRoomCard(room, data) {
 
 async function loadRoomsPage() {
     const list = document.getElementById('rooms-list');
+    const main = document.querySelector('main');
 
     try {
         const response = await fetch(`${ROOMS_PREFIX}/rooms.json`);
         if (!response.ok) throw new Error(`rooms.json: ${response.status}`);
 
         const data = await response.json();
+        await window.siteNoticeReady;
 
         setText('rooms-title', data.title || ROOMS_LABELS.fallbackTitle);
         setText('common-title', data.commonTitle || '');
@@ -211,6 +213,8 @@ async function loadRoomsPage() {
     } catch (error) {
         console.error(error);
         list.textContent = ROOMS_LABELS.loadError;
+    } finally {
+        main.removeAttribute('data-loading');
     }
 }
 

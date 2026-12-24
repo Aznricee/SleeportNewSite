@@ -33,22 +33,21 @@
 
     <site-header></site-header>
 
-    <main class="breakfast-page">
+    <main class="breakfast-page" data-loading>
         <div class="breakfast-container">
 
             <header class="page-header">
                 <span class="page-eyebrow">MORNING MENU & SPECIALTY COFFEE</span>
                 <h1 class="page-title" id="page-title">Breakfast & Coffee</h1>
                 <p class="page-lead" id="page-description">
-                    Start your day with a satisfying breakfast and aromatic coffee
-                    at Sleeport Hotel.
+                    Delicious breakfasts, aromatic coffee, and a cozy start to your day at Sleeport.
                 </p>
             </header>
 
             <section id="service-info" class="service-info" hidden></section>
 
             <!-- Breakfast Menu -->
-            <section class="menu-section" aria-labelledby="breakfast-title">
+            <section class="menu-section" data-pending aria-labelledby="breakfast-title">
                 <header class="menu-section-heading">
                     <h2 class="section-title" id="breakfast-title">Breakfast Menu</h2>
                     <p class="content-text" id="breakfast-description"></p>
@@ -60,13 +59,13 @@
             </section>
 
             <!-- Coffee Menu -->
-            <section class="menu-section">
+            <section class="menu-section" data-pending>
                 <h2 class="section-title" id="coffee-title">Coffee Menu</h2>
                 <p class="content-text" id="coffee-description"></p>
                 <div id="coffee-list"></div>
             </section>
 
-            <div class="breakfast-note">
+            <div class="breakfast-note" data-pending>
                 <p id="menu-note"></p>
             </div>
 

@@ -217,6 +217,8 @@ async function loadBreakfastPage() {
         console.error(error);
         if (breakfastList) breakfastList.textContent = MENU_LABELS.breakfastError;
         if (coffeeList) coffeeList.textContent = MENU_LABELS.coffeeError;
+    } finally {
+        document.querySelector('main').removeAttribute('data-loading');
     }
 }
 

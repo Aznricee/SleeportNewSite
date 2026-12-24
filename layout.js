@@ -180,6 +180,7 @@ class SiteHeader extends HTMLElement {
         });
 
         this.initMobileMenu();
+        this.initCompactHeader();
         this.highlightActiveLink();
         this.querySelector(`.language-switch a[data-lang="${SITE_LANG === 'en' ? 'uk' : 'en'}"]`)
             .setAttribute('href', getAlternateLanguageUrl());
@@ -195,6 +196,7 @@ class SiteHeader extends HTMLElement {
             burgerBtn.classList.toggle('active', shouldOpen);
             burgerBtn.setAttribute('aria-expanded', String(shouldOpen));
             document.body.classList.toggle('menu-locked', shouldOpen);
+            if (shouldOpen) this.querySelector('.header').classList.remove('header-compact');
         };
 
         burgerBtn.addEventListener('click', () => toggleMenu());
@@ -207,6 +209,20 @@ class SiteHeader extends HTMLElement {
         window.addEventListener('resize', () => {
             if (window.innerWidth > 1200 && navigation.classList.contains('open')) toggleMenu(false);
         });
+    }
+
+    // The top bar slides away after 120px of scrolling and returns near the top of the page.
+    // The gap between the two limits prevents flickering. While the mobile menu is open the
+    // header stays full: a transform on .header would break the menu's fixed position.
+    initCompactHeader() {
+        const header = this.querySelector('.header');
+        const update = () => {
+            if (document.body.classList.contains('menu-locked')) return;
+            const limit = header.classList.contains('header-compact') ? 40 : 120;
+            header.classList.toggle('header-compact', window.scrollY > limit);
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
     }
 
     highlightActiveLink() {
@@ -338,4 +354,43 @@ customElements.define('site-footer', SiteFooter);
     } else {
         start();
     }
+})();
+
+// Cards below the first screen fade in and move up once when they scroll into view.
+// Works for cards in the HTML and for those rendered later from JSON. Cards that are already
+// on screen, and all cards when the visitor prefers reduced motion, are left alone.
+(function () {
+    const CARDS = '.home-card, .room-card, .gallery-card, .menu-card, .feature-card, .about-gallery-item';
+    if (!('IntersectionObserver' in window) || !Element.prototype.animate
+        || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver(entries => {
+        entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
+            observer.unobserve(entry.target);
+            entry.target.classList.remove('reveal-pending');
+            entry.target.animate(
+                [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+                { duration: 500, delay: Math.min(index, 3) * 90, easing: 'ease-out', fill: 'backwards' }
+            );
+        });
+    }, { threshold: 0.12 });
+
+    function prepare(root) {
+        if (root.nodeType !== Node.ELEMENT_NODE) return;
+        const cards = [...root.querySelectorAll(CARDS)];
+        if (root.matches(CARDS)) cards.push(root);
+        cards.filter(card => card.getBoundingClientRect().top > window.innerHeight).forEach(card => {
+            card.classList.add('reveal-pending');
+            observer.observe(card);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const main = document.querySelector('main');
+        if (!main) return;
+        prepare(main);
+        new MutationObserver(records => {
+            records.forEach(record => record.addedNodes.forEach(prepare));
+        }).observe(main, { childList: true, subtree: true });
+    });
 })();

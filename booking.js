@@ -90,6 +90,7 @@ function setStatus(box, type, message) {
 
 document.addEventListener('DOMContentLoaded', async () => {
     const pageLoadedAt = Date.now();
+    window.siteNoticeReady.then(() => document.querySelector('main').removeAttribute('data-loading'));
     const form = document.getElementById('booking-form');
     const statusBox = document.getElementById('form-status-box');
     const submitBtn = document.getElementById('submit-btn');
@@ -103,7 +104,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const totalEl = document.getElementById('calc-total-price');
     const capacityNote = document.getElementById('capacity-note');
 
-    const roomParam = new URLSearchParams(window.location.search).get('room');
+    const params = new URLSearchParams(window.location.search);
+    const roomParam = params.get('room');
     if (roomParam && Array.from(roomSelect.options).some(option => option.value === roomParam)) {
         roomSelect.value = roomParam;
     }
@@ -111,6 +113,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const today = toLocalDateString(new Date());
     checkinInput.min = today;
     checkoutInput.min = today;
+
+    // Дати з посилання головної сторінки (див. stay.js): беремо лише коректні й не минулі
+    checkinInput.value = params.get('checkin') || '';
+    checkoutInput.value = params.get('checkout') || '';
+    if (checkinInput.value < today || countNights(checkinInput.value, checkoutInput.value) <= 0) {
+        checkinInput.value = '';
+        checkoutInput.value = '';
+    }
 
     let pricing = {};
 

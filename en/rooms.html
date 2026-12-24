@@ -32,7 +32,7 @@
 <body>
     <site-header></site-header>
 
-    <main class="rooms-page">
+    <main class="rooms-page" data-loading>
         <div class="rooms-container">
             <header class="page-header">
                 <span class="page-eyebrow">SLEEPORT HOTEL · DNIPRO</span>
@@ -41,7 +41,7 @@
 
             <div class="site-notice" data-site-notice role="note" hidden></div>
 
-            <section class="rooms-common" aria-labelledby="common-title">
+            <section class="rooms-common" data-pending aria-labelledby="common-title">
                 <h2 class="section-title" id="common-title">Standard Room Amenities</h2>
                 <p class="content-text" id="common-description"></p>
                 <ul class="room-features" id="common-features"></ul>
@@ -49,11 +49,11 @@
                 <p class="rooms-add-note" id="add-note"></p>
             </section>
 
-            <section class="rooms-list" id="rooms-list" aria-label="Room categories">
+            <section class="rooms-list" data-pending id="rooms-list" aria-label="Room categories">
                 <p>Loading rooms...</p>
             </section>
 
-            <div class="rooms-note">
+            <div class="rooms-note" data-pending>
                 <p id="rooms-bottom-note"></p>
                 <a href="/en/contacts" id="contacts-link">Hotel Contacts ↗</a>
             </div>

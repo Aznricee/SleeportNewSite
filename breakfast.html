@@ -32,21 +32,21 @@
 
     <site-header></site-header>
 
-    <main class="breakfast-page">
+    <main class="breakfast-page" data-loading>
         <div class="breakfast-container">
 
             <header class="page-header">
                 <span class="page-eyebrow">РАНКОВЕ МЕНЮ ТА КАВА</span>
                 <h1 class="page-title" id="page-title">Сніданки та кава</h1>
                 <p class="page-lead" id="page-description">
-                    Почніть свій день зі смачного сніданку та ароматної кави у готелі Sleeport.
+                    Смачні сніданки, ароматна кава та затишний початок дня у Sleeport.
                 </p>
             </header>
 
             <section id="service-info" class="service-info" hidden></section>
 
             <!-- Меню сніданків -->
-            <section class="menu-section" aria-labelledby="breakfast-title">
+            <section class="menu-section" data-pending aria-labelledby="breakfast-title">
                 <header class="menu-section-heading">
                     <h2 class="section-title" id="breakfast-title">Меню сніданків</h2>
                     <p class="content-text" id="breakfast-description"></p>
@@ -58,13 +58,13 @@
             </section>
 
             <!-- Кавове меню -->
-            <section class="menu-section">
+            <section class="menu-section" data-pending>
                 <h2 class="section-title" id="coffee-title">Кавове меню</h2>
                 <p class="content-text" id="coffee-description"></p>
                 <div id="coffee-list"></div>
             </section>
 
-            <div class="breakfast-note">
+            <div class="breakfast-note" data-pending>
                 <p id="menu-note"></p>
             </div>
 
